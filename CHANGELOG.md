@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1 · English-first setup and signed packages
+
+- Setup starts in English across Windows locales. The first screen explains destination monitoring, with a language menu for English, Persian and Arabic. Upgrading preserves an explicit language choice.
+- Release tooling supports SHA-256 Authenticode signatures for the application, library and installer, and a detached signature over all three package checksums.
+- Additional checks cover language changes before setup and persistence across upgrades.
+
 ## 2.1.0 · NETRA
 
 The first NETRA distribution builds on NetWatch 1.1.1. It retains the Windows profile, service identity, database schema history and existing firewall rule identifiers for upgrade compatibility.

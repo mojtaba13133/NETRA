@@ -13,20 +13,28 @@ namespace NetWatch.Controls;
 /// <summary>Show the same destination-first explanation on first launch and the first page of Help.</summary>
 internal sealed class PurposeWindow : Window
 {
-    internal Lesson Introduction { get; } = Lesson.All.Single(x => x.Key == "welcome" && x.Locale == Code);
+    internal Lesson Introduction { get; private set; } = Welcome();
+    internal System.Windows.Controls.ComboBox Languages { get; private set; } = null!;
+    private static Lesson Welcome() => Lesson.All.Single(x => x.Key == "welcome" && x.Locale == Code);
 
     internal PurposeWindow()
     {
         Style = (Style)FindResource("Shell");
-        Title = "NETRA   ·   " + Introduction.Title;
         Icon = AppIcon.Image;
-        FontFamily = Loc.Font;
-        FlowDirection = Rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Width = Math.Min(984, SystemParameters.WorkArea.Width);
         Height = Math.Min(832, SystemParameters.WorkArea.Height);
         MinWidth = 544;
         MinHeight = 360;
+        Render();
+    }
+
+    private void Render()
+    {
+        Introduction = Welcome();
+        Title = "NETRA   ·   " + Introduction.Title;
+        FontFamily = Loc.Font;
+        FlowDirection = Rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
         var root = new DockPanel { Background = Paint("Wash") };
         Content = root;
@@ -52,12 +60,32 @@ internal sealed class PurposeWindow : Window
             Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
         });
-        body.Children.Add(new Image
+        var masthead = new Grid();
+        body.Children.Add(masthead);
+        masthead.Children.Add(new Image
         {
             Width = 172, Height = 52, HorizontalAlignment = HorizontalAlignment.Center,
             FlowDirection = FlowDirection.LeftToRight,
             Source = (ImageSource)FindResource("NetraLogo")
         });
+        // A new profile can continue in English without a separate language prompt.
+        Languages = new System.Windows.Controls.ComboBox
+        {
+            ItemsSource = Names, SelectedIndex = Loc.Index, FontFamily = Persian,
+            Height = 36, Width = 136, Padding = new Thickness(12, 6, 12, 6),
+            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
+            FlowDirection = FlowDirection.LeftToRight
+        };
+        System.Windows.Automation.AutomationProperties.SetName(Languages, Pick("Language", "زبان", "اللغة"));
+        Languages.SelectionChanged += (_, _) =>
+        {
+            int choice = Languages.SelectedIndex;
+            if (choice < 0 || choice == Loc.Index) return;
+            Use(Codes[choice]);
+            Render();
+            Languages.Focus();
+        };
+        masthead.Children.Add(Languages);
         var header = Line(Introduction.Title, 32, "Ink", true);
         header.TextAlignment = TextAlignment.Center;
         header.Margin = new Thickness(0, 10, 0, 6);

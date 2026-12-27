@@ -46,6 +46,10 @@ top-1m.csv
 top-1m.csv.zip
 tranco*.zip
 *.pfx
+*.p12
+*.key
+*.pem
+*.pvk
 *.snk
 .env
 .env.*

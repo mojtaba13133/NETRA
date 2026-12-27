@@ -1,9 +1,9 @@
-# Validation record for NETRA 2.1.0
+# Validation record for NETRA 2.1.1
 
 | Test | Scope |
 | --- | --- |
-| Release tests | 210 assertions and parameterized cases reported by the .NET test runner, including credential migration, restart, deliberate removal, unreadable data and conflicting edits. |
-| Desktop smoke test | 155 checks in the WPF harness including destination search, the introduction in all three languages, the seven palettes, theme cancellation and persistence, real Persian glyph rendering, links, app icons and all 31 lessons per language. |
+| Release tests | 211 assertions and parameterized cases reported by the .NET test runner, including credential migration, restart, deliberate removal, unreadable data and conflicting edits. |
+| Desktop smoke test | 159 checks in the WPF harness including destination search, the introduction in all three languages, the seven palettes, theme cancellation and persistence, real Persian glyph rendering, links, app icons and all 31 lessons per language. |
 | Installer rehearsal | The isolated installer script installs twice, compares installed bytes with the payload, runs replay and removes the test copy. |
 | Offline replay | 482 benign inputs yielded no medium-or-higher groups. The mixed corpus of 1,301 inputs yielded eight groups, two medium and six high or critical. These fixtures do not estimate real-world accuracy. |
 | Dependency check | The configured NuGet source reported no known vulnerabilities in the scanned direct or transitive packages at review time. This result can change. |

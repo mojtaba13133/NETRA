@@ -2,7 +2,7 @@
 
 ## Start with destinations
 
-After language selection, the introduction explains how small, repeated requests can warrant review. Open Help with F1 to return to the same material. Atlas is the default for new profiles. Existing saved palettes are respected. In Overview, the Atlas search box filters local destination history by IP or domain for the current time range. Clear the destination filter to see all rows again. This search does not initiate a reputation lookup.
+The introduction opens in English on a fresh profile. Switch languages in its upper corner. It explains how small, repeated requests can warrant review. Open Help with F1 to return to the same material. Atlas is the default for new profiles. Existing saved palettes are respected. In Overview, the Atlas search box filters local destination history by IP or domain for the current time range. Clear the destination filter to see all rows again. This search does not initiate a reputation lookup.
 
 ## Review an unfamiliar connection
 

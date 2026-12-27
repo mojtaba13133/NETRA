@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/mojtaba13133/NETRA/security/advisories/new
+    about: Do not include private network evidence in a public issue.
+  - name: Read the user guide
+    url: https://github.com/mojtaba13133/NETRA/blob/main/docs/display.md
+    about: Learn how to interpret a connection and find the offline handbook.

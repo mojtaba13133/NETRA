@@ -138,10 +138,8 @@ public partial class App : System.Windows.Application
             (e.Args is ["--finish-install"] && !CollectorInstall.Registered))
         {
             Theme.Apply("atlas");
-            var chooser=new Controls.ChooseLanguageWindow();
-            if(chooser.ShowDialog()!=true || chooser.Choice==null){Shutdown();return;}
-            Loc.Save(_store,chooser.Choice);
             if(new Controls.PurposeWindow().ShowDialog()!=true){Shutdown();return;}
+            Loc.Save(_store, Loc.Code);
             var setup=new Controls.StartWindow(_store,CollectorInstall.Registered);
             if(setup.ShowDialog()!=true){Shutdown();return;}
             Loc.Use(_store.Current.UiLanguage,_store.Current.SimpleMode);
@@ -151,6 +149,7 @@ public partial class App : System.Windows.Application
             Theme.Apply("atlas");
             if (new Controls.PurposeWindow().ShowDialog()!=true) { Shutdown(); return; }
             var reviewed = _store.Current.Copy();
+            reviewed.UiLanguage = Loc.Code;
             reviewed.PurposeSeen = true;
             _store.Save(reviewed);
         }

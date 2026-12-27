@@ -72,8 +72,8 @@ internal static class Loc
     {
         if(element is Window win)
         {
-            win.FontFamily=win is Controls.ChooseLanguageWindow?Persian:Font;
-            if(win is Controls.GuideWindow or Controls.ChooseLanguageWindow)return;
+            win.FontFamily=Font;
+            if(win is Controls.GuideWindow or Controls.PurposeWindow)return;
         }
         if(element is FrameworkElement e)
         {

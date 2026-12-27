@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a reproducible problem with the desktop, collector or setup.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use example addresses and remove usernames, keys, command lines and private traffic. Report vulnerabilities through the Security tab.
+  - type: input
+    id: version
+    attributes:
+      label: NETRA version and Windows build
+      placeholder: 2.1.1 on Windows 11 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Installation
+      options: [Installer, Portable, Source build]
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Include the view, language and whether you used the service or desktop capture.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true

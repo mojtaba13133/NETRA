@@ -29,6 +29,17 @@ public sealed class ReleaseTests : IDisposable
     }
 
     [Fact]
+    public void FreshProfileUsesEnglishAndUpdatesKeepExplicitLanguagePreferences()
+    {
+        var store = new SettingsStore(Profile);
+        Assert.Equal("en", store.Current.UiLanguage);
+        var preferences = store.Current.Copy();
+        preferences.UiLanguage = "ar";
+        store.Save(preferences);
+        Assert.Equal("ar", new SettingsStore(Profile).Current.UiLanguage);
+    }
+
+    [Fact]
     public void NewInstallAndPreferenceResetKeepAllFiveCredentials()
     {
         var store = new SettingsStore(Profile);

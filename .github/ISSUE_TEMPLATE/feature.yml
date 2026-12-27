@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement to a monitoring or investigation workflow.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What question are you trying to answer?
+      description: Use synthetic examples only. This discussion is public.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would help?
+      description: Describe the desired behavior and any privacy or performance constraints.
+    validations:
+      required: true

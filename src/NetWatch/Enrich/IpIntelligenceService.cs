@@ -193,7 +193,7 @@ public sealed class IpIntelligenceService
     private static HttpClient CreateClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(18), MaxResponseContentBufferSize = 4_000_000 };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("NETRA/2.1.0 (IP intelligence)");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("NETRA/2.1.1 (IP intelligence)");
         return client;
     }
 

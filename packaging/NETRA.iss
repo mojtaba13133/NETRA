@@ -20,6 +20,10 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 DisableProgramGroupPage=yes
 WizardStyle=modern
+; Independent of the machine UI locale. /LANG=fa and /LANG=ar remain available.
+LanguageDetectionMethod=none
+UsePreviousLanguage=no
+ShowLanguageDialog=no
 Compression=lzma2/fast
 SolidCompression=yes
 RestartApplications=no

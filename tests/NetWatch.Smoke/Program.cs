@@ -529,7 +529,16 @@ internal static class Program
         db.SavePacket(handshakeFlow,new(ts-990,tuple,false,"TLS",new(Ja3S:new string('c',32),ServerHash:"8de756fabcd1",Version:0x304)));
         var tlsRow=db.Investigate(new(ts-2000,ts,"ja4:"+clientHello.Ja4)).Single();
         Check(tlsRow.JA3==clientHello.Ja3 && tlsRow.Sni=="portal.example","Fingerprint search with ETW process");
-        CaptureDialog("choose-language",new NetWatch.Controls.ChooseLanguageWindow{Height=460});
+        var firstRun = new NetWatch.Controls.PurposeWindow();
+        Check(firstRun.Languages.SelectedIndex == 0 && firstRun.Introduction.Locale == "en", "First launch defaults to English");
+        firstRun.Languages.SelectedIndex = 1;
+        Check(Loc.Code == "fa" && firstRun.Introduction.Locale == "fa" && firstRun.FlowDirection == FlowDirection.RightToLeft,
+            "Introduction switches to Persian before setup");
+        firstRun.Languages.SelectedIndex = 2;
+        Check(Loc.Code == "ar" && firstRun.Introduction.Locale == "ar", "Introduction switches to Arabic");
+        firstRun.Languages.SelectedIndex = 0;
+        Check(firstRun.FlowDirection == FlowDirection.LeftToRight && Loc.Code == "en", "Return to English before setup");
+        CaptureDialog("choose-language", firstRun);
         foreach(var code in new[]{"fa","ar","en"})
         {
             var help=new NetWatch.Controls.GuideWindow(win,store,true);

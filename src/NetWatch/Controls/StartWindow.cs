@@ -11,39 +11,6 @@ using Application=System.Windows.Application;
 
 namespace NetWatch.Controls;
 
-internal sealed class ChooseLanguageWindow:Window
-{
-    internal string? Choice;
-    internal ChooseLanguageWindow()
-    {
-        Title="NETRA";Style=(Style)FindResource("Shell");
-        Width=Math.Min(770,SystemParameters.WorkArea.Width);Height=Math.Min(410,SystemParameters.WorkArea.Height);
-        WindowStartupLocation=WindowStartupLocation.CenterScreen;ResizeMode=ResizeMode.NoResize;
-        var panel=new StackPanel{Margin=new Thickness(30),VerticalAlignment=VerticalAlignment.Center,FlowDirection=FlowDirection.LeftToRight};
-        Content=new Border{Background=(System.Windows.Media.Brush)FindResource("Wash"),Child=panel};
-        void Line(string text,int size,string color)=>panel.Children.Add(new TextBlock{Text=text,TextAlignment=TextAlignment.Center,
-            TextWrapping=TextWrapping.Wrap,FontSize=size,FontWeight=FontWeights.SemiBold,Margin=new(0,0,0,12),
-            Foreground=(System.Windows.Media.Brush)FindResource(color)});
-        panel.Children.Add(new System.Windows.Controls.Image {
-            Width=220,Height=66,Margin=new(0,0,0,8),
-            Source=(System.Windows.Media.ImageSource)FindResource("NetraLogo")
-        });
-        Icon=AppIcon.Image;
-        Line("Choose your language",21,"Ink");
-        Line("زبان خود را انتخاب کنید     ·     اختر لغتك",18,"Secondary");
-        var choices=new System.Windows.Controls.Primitives.UniformGrid{Columns=3,Margin=new(0,18,0,6)};
-        panel.Children.Add(choices);
-        for(int i=0;i<Codes.Length;i++)
-        {
-            string code=Codes[i];
-            var button=new Button{Content=Loc.Names[i],Height=78,FontSize=21,Margin=new(7,0,7,0),
-                FlowDirection=i==0?FlowDirection.LeftToRight:FlowDirection.RightToLeft};
-            button.Click+=(_,_)=>{Choice=code;DialogResult=true;};
-            choices.Children.Add(button);
-        }
-    }
-}
-
 internal sealed class StartWindow:ReviewSurface
 {
     readonly SettingsStore store;

@@ -1,6 +1,6 @@
 # Reporting a security issue
 
-Report issues privately to the maintainers of the exact repository that supplied your build. Use **Security → Report a vulnerability** if the repository has private reporting enabled. Otherwise use a private contact published by that maintainer. Avoid public issue reports with sensitive details.
+Report issues privately to the maintainers of the exact repository that supplied your build. Use [Report a vulnerability](https://github.com/mojtaba13133/NETRA/security/advisories/new) for this repository. Avoid public issue reports with sensitive details.
 
 Include the version, Windows build, installation type, expected behavior, observed impact and a minimal reproduction with synthetic data. Omit API keys, unredacted command lines, traffic captures, exports, credentials, machine names and private IP addresses.
 

@@ -2,7 +2,7 @@
 
 ## First start
 
-1. Use the NETRA x64 installer and open the desktop to finish setup. Approve the Windows prompt on a trusted device. Choose **English**, **فارسی** or **العربية** before continuing.
+1. Use the NETRA x64 installer and open the desktop to finish setup. Approve the Windows prompt on a trusted device. The installer and first introduction open in English. Use the language menu on the introduction to switch to **فارسی** or **العربية** before continuing.
 2. Review **Continuous protection**. The preselected Windows service collects network and application events on this device before sign-in and after the tray closes. Disabling the service option during a new installation keeps collection inside the desktop app. Administrator access is required.
 3. Packet analysis reads headers and the beginning of each packet on active adapters. If the driver is missing, setup downloads a pinned release of the [official Npcap installer](https://npcap.com/#download) and verifies its SHA-256 digest. Check the licence and choose administrator-only access in the installer. To use ETW alone, clear the Npcap option. NetWatch does not redistribute Npcap. Saving short packet samples for serious alerts is separate and can expose sensitive information.
 4. Review the preselected public lists, provider lookups, domain age and map options. Online checks can send public IP addresses, domains or requested file hashes to external providers. Disable both lists and online checks to avoid these downloads and provider queries. Local monitoring remains available. Network locations are approximate and may point to a proxy or hosting provider.
@@ -21,7 +21,7 @@
 | New feed downloads, provider API requests, external export delivery, desktop notifications | Paused | According to settings |
 | Review and response | History remains on disk | Use Investigate and the response controls |
 
-**Settings → Collector service** shows status and counts. Use **Start** after a manual stop. Stopping causes a gap and may delay expiry of existing firewall blocks. **Update service** deploys the current trusted package, briefly restarting a running service. A stopped service stays stopped. **Remove service** unregisters automatic startup. History stays in place. Exit the tray and reopen NETRA to resume desktop-only monitoring. **Setup on next launch** opens language selection and setup again.
+**Settings → Collector service** shows status and counts. Use **Start** after a manual stop. Stopping causes a gap and may delay expiry of existing firewall blocks. **Update service** deploys the current trusted package, briefly restarting a running service. A stopped service stays stopped. **Remove service** unregisters automatic startup. History stays in place. Exit the tray and reopen NETRA to resume desktop-only monitoring. **Setup on next launch** opens the introduction and setup again.
 
 An optional sign-in task starts the desktop for user notifications. It is independent of the automatic collector. If upgrading an older installation, check that any existing sign-in task launches the intended package.
 
