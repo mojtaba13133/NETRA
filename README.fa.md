@@ -4,6 +4,8 @@
 
 # NETRA
 
+فورکِ [saeedkazemi-prod/NetWatch](https://github.com/saeedkazemi-prod/NetWatch) بر پایهٔ [نسخهٔ ۱٫۱٫۱](https://github.com/saeedkazemi-prod/NetWatch/releases/tag/v1.1.1)
+
 **ببینید رایانه‌تان به کجا وصل می‌شود و مقصدهای ناآشنا را بررسی کنید.**
 
 [English](README.md) · فارسی · [العربية](README.ar.md)

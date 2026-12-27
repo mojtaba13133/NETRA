@@ -4,6 +4,8 @@
 
 # NETRA
 
+Fork of [saeedkazemi-prod/NetWatch](https://github.com/saeedkazemi-prod/NetWatch) · Based on [v1.1.1](https://github.com/saeedkazemi-prod/NetWatch/releases/tag/v1.1.1)
+
 **Learn where your Windows PC connects. Investigate the destinations you don’t recognize.**
 
 English · [فارسی](README.fa.md) · [العربية](README.ar.md)

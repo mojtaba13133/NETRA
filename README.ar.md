@@ -4,6 +4,8 @@
 
 # NETRA
 
+تفرّع من [saeedkazemi-prod/NetWatch](https://github.com/saeedkazemi-prod/NetWatch) استنادًا إلى [الإصدار 1.1.1](https://github.com/saeedkazemi-prod/NetWatch/releases/tag/v1.1.1)
+
 **تعرّف على وجهات اتصال جهازك وافحص الوجهات التي لا تعرفها.**
 
 [English](README.md) · [فارسی](README.fa.md) · العربية
