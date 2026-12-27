@@ -1,0 +1,226 @@
+<Window x:Class="NetWatch.Controls.ExploreWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:c="clr-namespace:NetWatch.Controls" xmlns:d="clr-namespace:NetWatch.Data"
+ Title="NETRA · Investigate" Icon="/NETRA;component/Resources/app.ico" Style="{StaticResource Shell}"
+ Width="1260" Height="842" MinWidth="970" MinHeight="620" WindowStartupLocation="CenterOwner">
+ <Window.Resources>
+  <Style x:Key="TypeCell" TargetType="TextBlock" BasedOn="{StaticResource CellText}">
+   <Setter Property="Foreground" Value="{DynamicResource Sky}"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Style.Triggers>
+    <DataTrigger Binding="{Binding Kind, Converter={StaticResource LocalText}}" Value="DNS"><Setter Property="Foreground" Value="{DynamicResource Violet}"/></DataTrigger>
+    <DataTrigger Binding="{Binding Kind, Converter={StaticResource LocalText}}" Value="Alert"><Setter Property="Foreground" Value="{DynamicResource Amber}"/></DataTrigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="RiskCell" TargetType="TextBlock" BasedOn="{StaticResource CellText}">
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Style.Triggers>
+    <DataTrigger Binding="{Binding Severity, Converter={StaticResource LocalText}}" Value="1"><Setter Property="Foreground" Value="{DynamicResource Accent}"/></DataTrigger>
+    <DataTrigger Binding="{Binding Severity, Converter={StaticResource LocalText}}" Value="2"><Setter Property="Foreground" Value="{DynamicResource Amber}"/></DataTrigger>
+    <DataTrigger Binding="{Binding Severity, Converter={StaticResource LocalText}}" Value="3"><Setter Property="Foreground" Value="{DynamicResource Orange}"/></DataTrigger>
+    <DataTrigger Binding="{Binding Severity, Converter={StaticResource LocalText}}" Value="4"><Setter Property="Foreground" Value="{DynamicResource Rose}"/></DataTrigger>
+   </Style.Triggers>
+  </Style>
+  <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+   <Setter Property="Height" Value="35"/><Setter Property="Padding" Value="10,6"/>
+  </Style>
+  <Style x:Key="ToolButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Margin" Value="6,0,0,0"/><Setter Property="Padding" Value="12,6"/>
+  </Style>
+ </Window.Resources>
+ <Grid Background="{DynamicResource Wash}" ClipToBounds="True">
+  <Canvas IsHitTestVisible="False"><Ellipse Canvas.Left="-260" Canvas.Top="-390" Width="1050" Height="900" Fill="{DynamicResource Halo}"/>
+   <Ellipse Canvas.Right="-230" Canvas.Bottom="-430" Width="1010" Height="880" Fill="{DynamicResource Glow}"/></Canvas>
+  <DockPanel Margin="23,17,23,16">
+   <DockPanel DockPanel.Dock="Top" Margin="2,0,0,16">
+    <Border DockPanel.Dock="Right" Style="{StaticResource Glass}" CornerRadius="12" Padding="5,4">
+     <StackPanel Orientation="Horizontal">
+      <RadioButton x:Name="FindView" Style="{StaticResource Switch}" Content="Search" Checked="ChangeView"/>
+      <RadioButton x:Name="TimeView" Style="{StaticResource Switch}" Content="Timeline" Checked="ChangeView"/>
+      <RadioButton x:Name="TreeViewButton" Style="{StaticResource Switch}" Content="Process tree" Checked="ChangeView"/>
+      <RadioButton x:Name="GraphView" Style="{StaticResource Switch}" Content="Graph" Checked="ChangeView"/>
+      <RadioButton x:Name="MapView" Style="{StaticResource Switch}" Content="Map" Checked="ChangeView"/>
+     </StackPanel>
+    </Border>
+    <StackPanel Orientation="Horizontal">
+     <Border CornerRadius="13" Background="{DynamicResource Brand}" Width="42" Height="42">
+      <TextBlock Text="&#xE721;" Foreground="{DynamicResource ButtonInk}" FontSize="20" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+     <TextBlock Text="Investigate" Style="{StaticResource Title}" FontSize="26" Margin="13,0,0,0"/>
+    </StackPanel>
+   </DockPanel>
+   <Border Style="{StaticResource Glass}" DockPanel.Dock="Top" Padding="15,13" Margin="0,0,0,12">
+    <StackPanel>
+     <DockPanel>
+      <Button DockPanel.Dock="Right" x:Name="RunButton" Content="Search" Margin="10,0,0,0" Click="Run" Style="{StaticResource Primary}" IsDefault="True"/>
+      <ComboBox DockPanel.Dock="Right" x:Name="Scope" Margin="8,0,0,0" Width="135" SelectionChanged="ScopeChanged"/>
+      <ComboBox DockPanel.Dock="Right" x:Name="Range" Margin="8,0,0,0" Width="127" SelectionChanged="RangeChanged"/>
+      <Grid>
+      <TextBox x:Name="Query" MaxLength="2000" Height="36" Padding="11,6" FontFamily="Consolas" FontSize="14" VerticalContentAlignment="Center" ToolTip="Enter fields or free text. Press Enter to search."/>
+      <TextBlock Text="Search by process, domain, IP, hash or score…" Foreground="{DynamicResource Muted}" Margin="13,0,0,0"
+       VerticalAlignment="Center" IsHitTestVisible="False" TextTrimming="CharacterEllipsis">
+       <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers>
+        <DataTrigger Binding="{Binding Text,ElementName=Query}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+       </Style.Triggers></Style></TextBlock.Style>
+      </TextBlock>
+      </Grid>
+     </DockPanel>
+     <DockPanel Margin="1,9,0,0">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+       <Button Style="{StaticResource ToolButton}" Content="Syntax" Click="Help"/>
+       <Button Style="{StaticResource ToolButton}" x:Name="SaveQuery" Content="Save search" Click="Remember"/>
+       <Button Style="{StaticResource ToolButton}" Content="Saved  ▾" Click="Recall"/>
+       <Button Style="{StaticResource ToolButton}" Content="Reset" Click="Reset"/>
+      </StackPanel>
+      <TextBlock x:Name="Dates" FontSize="12" Foreground="{DynamicResource Secondary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+    </StackPanel>
+   </Border>
+   <DockPanel DockPanel.Dock="Bottom" Margin="2,12,0,0">
+    <Button DockPanel.Dock="Right" Content="Close" IsCancel="True" Style="{StaticResource ToolButton}"/>
+    <StackPanel DockPanel.Dock="Right" x:Name="PageControls" Orientation="Horizontal">
+     <Button Content="Previous" Style="{StaticResource ToolButton}" x:Name="Previous" Click="Page"/>
+     <Button Content="Next" Style="{StaticResource ToolButton}" x:Name="Next" Click="Page"/>
+     <Button Style="{StaticResource ToolButton}" Content="Export CSV" Click="Csv"/>
+    </StackPanel>
+    <TextBlock x:Name="Status" TextWrapping="Wrap" Foreground="{DynamicResource Secondary}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+   </DockPanel>
+   <Grid>
+    <Grid x:Name="ListPane">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <Border x:Name="Strip" Style="{StaticResource Glass}" Padding="16,11,16,10" Margin="0,0,0,12" Visibility="Collapsed">
+      <DockPanel>
+       <DockPanel DockPanel.Dock="Top" Margin="0,0,0,7">
+        <Button DockPanel.Dock="Right" x:Name="ResetZoom" Content="Reset zoom" Click="Unzoom" Style="{StaticResource ToolButton}"/>
+        <TextBlock Text="Connection activity" x:Name="LaneTitle" Style="{StaticResource Title}"/>
+        <TextBlock Text="Drag across the chart to zoom" Style="{StaticResource Hint}" Margin="15,0,0,0" VerticalAlignment="Center"/>
+       </DockPanel>
+       <c:TimelinePlot x:Name="Plot" Height="196"/>
+      </DockPanel>
+     </Border>
+     <Border Grid.Row="1" Style="{StaticResource Glass}" Padding="13,11,13,9">
+      <DockPanel>
+       <DockPanel DockPanel.Dock="Top" Margin="3,0,3,9">
+        <TextBlock x:Name="Totals" DockPanel.Dock="Right" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+        <TextBlock x:Name="ListTitle" TextTrimming="CharacterEllipsis" Margin="0,0,9,0" Style="{StaticResource Title}"/>
+       </DockPanel>
+       <Grid>
+        <DataGrid x:Name="Results" EnableColumnVirtualization="True" RowHeight="36" MouseDoubleClick="RowTimeline" PreviewMouseRightButtonDown="PickCell">
+         <DataGrid.Columns>
+          <DataGridTextColumn Header="Type" Binding="{Binding Kind, Converter={StaticResource LocalText}}" Width="70" ElementStyle="{StaticResource TypeCell}"/>
+          <DataGridTextColumn Header="Local time" Binding="{Binding When}" SortMemberPath="Time" Width="166" MinWidth="166"/>
+          <DataGridTemplateColumn Header="Process" SortMemberPath="App" ClipboardContentBinding="{Binding App}" Width="155" MinWidth="135">
+    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+        <DockPanel ToolTip="{Binding Process.Path}"><c:ProgramIcon File="{Binding Process.Path}"/>
+        <TextBlock Text="{Binding App}" Style="{StaticResource CellText}"/></DockPanel>
+    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+</DataGridTemplateColumn>
+          <DataGridTextColumn Header="Domain" Binding="{Binding Domain}" Width="174" MinWidth="155" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="Address" Binding="{Binding Ip}" Width="133" MinWidth="133" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="Port" Binding="{Binding Port}" Width="69"/>
+          <DataGridTextColumn Header="Proto" Binding="{Binding Protocol}" Width="69"/>
+          <DataGridTextColumn Header="Sent ↑" Binding="{Binding Sent,StringFormat=N0}" Width="90"/>
+          <DataGridTextColumn Header="Recv ↓" Binding="{Binding Received,StringFormat=N0}" Width="90"/>
+          <DataGridTextColumn Header="Risk" Binding="{Binding Tag}" SortMemberPath="Score" Width="108" ElementStyle="{StaticResource RiskCell}"/>
+          <DataGridTextColumn Header="JA4" Binding="{Binding JA4}" Width="252" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="JA3" Binding="{Binding JA3}" Width="235" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="SNI" Binding="{Binding Sni}" Width="180" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="JA3S" Binding="{Binding JA3S}" Width="235" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="Server hash" Binding="{Binding ServerHash}" Width="130" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="ALPN" Binding="{Binding Alpn}" Width="80" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="TLS" Binding="{Binding Version}" Width="54" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="Detected" Binding="{Binding Detected}" Width="94" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="Details" Binding="{Binding Detail, Converter={StaticResource LocalText}}" Width="220" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="Signature" Binding="{Binding Signing, Converter={StaticResource LocalText}}" Width="107"/>
+          <DataGridTextColumn Header="PID" Binding="{Binding Process.Pid}" Width="80"/>
+          <DataGridTextColumn Header="SHA-256" Binding="{Binding Hash}" Width="238" ElementStyle="{StaticResource CellText}"/>
+          <DataGridTextColumn Header="Scope" Binding="{Binding Network, Converter={StaticResource LocalText}}" Width="97"/>
+          <DataGridTextColumn Header="Country" Binding="{Binding Country}" Width="135"/>
+          <DataGridTextColumn Header="ASN" Binding="{Binding Asn}" Width="90"/>
+         </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock x:Name="Empty" Text="No matching observations in this window" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{DynamicResource Muted}" Visibility="Collapsed"/>
+       </Grid>
+      </DockPanel>
+     </Border>
+    </Grid>
+    <Border x:Name="FamilyPane" Style="{StaticResource Glass}" Visibility="Collapsed">
+     <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,13">
+       <Button Content="Open timeline" DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Click="BranchTime"/>
+       <Button Content="Process details" DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Click="BranchDetails"/>
+       <TextBlock Text="Process ancestry" Style="{StaticResource Title}"/>
+      </DockPanel>
+      <Border DockPanel.Dock="Bottom" Background="{DynamicResource Input}" Padding="14" CornerRadius="11" Margin="0,12,0,0">
+       <TextBlock x:Name="BranchInfo" Foreground="{DynamicResource Secondary}" TextWrapping="Wrap" MaxHeight="64" TextTrimming="CharacterEllipsis"/>
+      </Border>
+      <TreeView x:Name="Families" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" BorderThickness="0" Background="Transparent" SelectedItemChanged="SelectBranch" MouseDoubleClick="FamilyTimeline">
+       <TreeView.ItemContainerStyle>
+        <Style TargetType="TreeViewItem"><Setter Property="IsExpanded" Value="True"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Padding" Value="2"/></Style>
+       </TreeView.ItemContainerStyle>
+       <TreeView.ItemTemplate>
+        <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+         <Border Background="{DynamicResource Hover}" ToolTip="{Binding Hint}" Padding="13,11" CornerRadius="10" Margin="2,3">
+          <StackPanel Orientation="Horizontal">
+           <c:ProgramIcon File="{Binding Process.Path}"/><TextBlock Text="{Binding Name}" Width="205" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+           <TextBlock Text="{Binding Pid}" Width="100" Foreground="{DynamicResource Secondary}"/>
+           <Border CornerRadius="7" Background="{DynamicResource Input}" Padding="9,3" Width="98" Margin="0,0,14,0">
+            <TextBlock Text="{Binding Signing, Converter={StaticResource LocalText}}" ToolTip="{Binding Process.Signer}">
+             <TextBlock.Style>
+              <Style TargetType="TextBlock">
+               <Setter Property="Foreground" Value="{DynamicResource Amber}"/>
+               <Setter Property="FontWeight" Value="SemiBold"/>
+               <Style.Triggers>
+                <DataTrigger Binding="{Binding Signing, Converter={StaticResource LocalText}}" Value="Valid"><Setter Property="Foreground" Value="{DynamicResource Accent}"/></DataTrigger>
+                <DataTrigger Binding="{Binding Signing, Converter={StaticResource LocalText}}" Value="Invalid"><Setter Property="Foreground" Value="{DynamicResource Rose}"/></DataTrigger>
+               </Style.Triggers>
+              </Style>
+             </TextBlock.Style>
+            </TextBlock>
+           </Border>
+           <TextBlock Text="{Binding Activity}" Width="122"/>
+           <TextBlock Text="{Binding Grade, Converter={StaticResource LocalText}}" Width="80" Style="{StaticResource RiskCell}"/>
+          </StackPanel>
+         </Border>
+        </HierarchicalDataTemplate>
+       </TreeView.ItemTemplate>
+      </TreeView>
+     </DockPanel>
+    </Border>
+    <Border x:Name="VisualPane" Style="{StaticResource Glass}" Padding="17,13" Visibility="Collapsed">
+     <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,9">
+       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" x:Name="GraphTools">
+        <ComboBox x:Name="Grouping" Width="122" SelectionChanged="ScopeChanged"/>
+        <TextBlock Text="Min bytes" Margin="12,0,7,0" VerticalAlignment="Center"/>
+        <TextBox x:Name="MinBytes" Text="0" Width="90" Height="34"/>
+        <TextBlock Text="Top nodes" Margin="12,0,7,0" VerticalAlignment="Center"/>
+        <TextBox x:Name="NodeCount" Text="40" Width="61" Height="34"/>
+        <Button Content="Apply" Click="Run" Style="{StaticResource ToolButton}"/>
+       </StackPanel>
+       <CheckBox DockPanel.Dock="Right" x:Name="Live" Style="{StaticResource Toggle}" Content="Live · 10 s" IsChecked="True"/>
+       <TextBlock x:Name="VisualTitle" Style="{StaticResource Title}"/>
+      </DockPanel>
+      <DockPanel DockPanel.Dock="Bottom" Margin="0,9,0,0">
+       <TextBlock DockPanel.Dock="Right" x:Name="VisualLegend" Style="{StaticResource Hint}"/>
+       <StackPanel Orientation="Horizontal">
+        <TextBlock Foreground="{DynamicResource Sky}" Text="●  Observed   "/>
+        <TextBlock Foreground="{DynamicResource Accent}" Text="●  Low   "/>
+        <TextBlock Foreground="{DynamicResource Amber}" Text="●  Medium   "/>
+        <TextBlock Foreground="{DynamicResource Orange}" Text="●  High   "/>
+        <TextBlock Foreground="{DynamicResource Rose}" Text="●  Critical"/>
+       </StackPanel>
+      </DockPanel>
+      <Border DockPanel.Dock="Right" Width="218" x:Name="CountriesPane" Background="{DynamicResource Input}" Padding="12" CornerRadius="12" Margin="14,0,0,0">
+       <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Countries" Style="{StaticResource Title}" Margin="0,0,0,10"/>
+        <ListBox x:Name="Countries" BorderThickness="0" Background="Transparent" Foreground="{DynamicResource Secondary}" MouseDoubleClick="CountryPick" ItemContainerStyle="{StaticResource Nav}"/>
+       </DockPanel>
+      </Border>
+      <c:NetworkPlot x:Name="Picture"/>
+     </DockPanel>
+    </Border>
+   </Grid>
+  </DockPanel>
+ </Grid>
+</Window>

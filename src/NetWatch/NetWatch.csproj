@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>NetWatch</RootNamespace>
+    <AssemblyName>NETRA</AssemblyName>
+    <Product>NETRA</Product>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <Version>2.1.0</Version>
+    <Authors>Saeed Kazemi;NETRA contributors</Authors>
+    <Company>NETRA contributors</Company>
+    <Copyright>Copyright © 2026 Saeed Kazemi</Copyright>
+    <Description>NETRA · Endpoint network monitoring, investigation and response.</Description>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <!-- ETW kernel parsing needs a 64-bit process on a 64-bit OS. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
+    <PackageReference Include="SharpZipLib" Version="1.4.2" />
+    <PackageReference Include="SharpPcap" Version="6.3.1" />
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.1.30" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.34" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NetWatch.Smoke" />
+    <InternalsVisibleTo Include="NetWatch.Tests" />
+    <!-- Unmodified MPL-2.0 data ships as a separate file so it can be inspected and replaced offline. -->
+    <None Update="Resources/public_suffix_list.dat" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
+    <None Update="trust/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
+    <None Update="rules/*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
+    <!-- Embedded so windows and the tray can load it at runtime via a pack URI. -->
+    <Resource Include="Resources/*.ttf"/>
+    <Resource Include="../../docs/images/NETRA-icon.png" Link="Resources/NETRA-icon.png"/>
+    <EmbeddedResource Include="../../docs/licenses/Vazirmatn-OFL.txt" LogicalName="NetWatch.Vazirmatn-OFL.txt"/>
+    <EmbeddedResource Include="Resources/*.cidr" LogicalName="NetWatch.%(Filename)"/>
+    <Resource Include="Resources\land.geojson" />
+    <EmbeddedResource Include="Resources/countries.json" LogicalName="NetWatch.countries"/>
+    <EmbeddedResource Include="Resources/*.tsv" LogicalName="NetWatch.%(Filename)"/>
+    <Resource Include="Resources\app.ico" />
+  </ItemGroup>
+
+</Project>

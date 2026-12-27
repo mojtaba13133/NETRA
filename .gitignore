@@ -1,0 +1,55 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+publish/
+
+# Visual Studio / JetBrains
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test and coverage output
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Local runtime data and secrets
+*.db
+*.db-shm
+*.db-wal
+settings.json
+*.credentials.dat
+*.credentials.dat.lock
+*.credentials.dat.*.tmp
+settings.json.*.tmp
+collector.json
+ip-ranges.json
+**/ServiceData/
+**/*_wpftmp.csproj
+**/*_wpftmp.packages.lock.json
+*.nupkg
+*.log
+*.pcap
+*.pcapng
+*.cap
+*.etl
+*.hello
+packet-temp/
+evidence/
+popularity.txt
+top-1m.csv
+top-1m.csv.zip
+tranco*.zip
+*.pfx
+*.snk
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db

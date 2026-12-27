@@ -1,0 +1,34 @@
+<Window x:Class="NetWatch.Controls.BehaviourSettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Style="{StaticResource Shell}" Title="NETRA · Behaviour rules"
+    Icon="/NETRA;component/Resources/app.ico" Width="940" Height="740" MinWidth="740" MinHeight="525" WindowStartupLocation="CenterOwner">
+    <DockPanel Background="{DynamicResource Wash}">
+        <StackPanel DockPanel.Dock="Top" Margin="26,20,26,17">
+            <TextBlock Text="Behaviour rules" Style="{StaticResource Title}" FontSize="26"/>
+            <TextBlock Style="{StaticResource Hint}" Text="Tune the detection thresholds for this device. All analysis runs locally." Margin="0,6,0,0"/>
+        </StackPanel>
+        <DockPanel DockPanel.Dock="Bottom" Margin="24,16,24,20">
+            <Button Content="Apply settings" DockPanel.Dock="Right" Style="{StaticResource Primary}" Click="Save"/>
+            <Button Content="Cancel" DockPanel.Dock="Right" IsCancel="True" Margin="0,0,8,0"/>
+            <TextBlock x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource Amber}" Margin="0,0,12,0"/>
+        </DockPanel>
+        <Grid Margin="24,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="226"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Glass}" Margin="0,0,14,0" Padding="10">
+                <ListBox x:Name="Sections" ItemContainerStyle="{StaticResource Nav}" BorderThickness="0" Background="Transparent" SelectionChanged="Switch"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Glass}" Padding="20,17">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Button Content="Restore defaults" DockPanel.Dock="Right" Click="Reset"/>
+                        <TextBlock x:Name="SectionTitle" Style="{StaticResource Title}" FontSize="20"/>
+                    </DockPanel>
+                    <TextBlock x:Name="Description" Style="{StaticResource Hint}" TextWrapping="Wrap" DockPanel.Dock="Top" Margin="0,0,0,16"/>
+                    <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="Fields" Margin="0,0,12,0"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

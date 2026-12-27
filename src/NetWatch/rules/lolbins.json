@@ -1,0 +1,5 @@
+{
+  "A": ["installutil","regasm","regsvcs","mshta","cmstp","odbcconf","forfiles","pcalua","msxsl","ieexec","desktopimgdownldr","dllhost"],
+  "B": ["certutil","bitsadmin","regsvr32","rundll32","wmic","cscript","wscript","msbuild"],
+  "C": ["powershell","pwsh","cmd","curl","msiexec"]
+}

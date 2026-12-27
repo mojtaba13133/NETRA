@@ -1,0 +1,61 @@
+<Window x:Class="NetWatch.IpIntelligenceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource Shell}" Title="IP intelligence" WindowStartupLocation="CenterOwner"
+        Width="1100" Height="685" MinWidth="860" MinHeight="525">
+    <DockPanel Background="{DynamicResource Wash}">
+        <StackPanel DockPanel.Dock="Top" Margin="22,22,22,12">
+            <TextBlock Text="IP INTELLIGENCE" Style="{StaticResource Section}" Margin="0"/>
+            <TextBlock x:Name="Address" Style="{StaticResource Title}" FontSize="26"/>
+        </StackPanel>
+        <ItemsControl x:Name="Providers" DockPanel.Dock="Top" Margin="16,0,16,14">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Glass}" Margin="6,0">
+                        <DockPanel>
+                            <TextBlock Text="{Binding Score}" Style="{StaticResource Title}" Foreground="{Binding Tone}" FontSize="20" DockPanel.Dock="Right" Margin="10,0,0,0"/>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Provider}" FontWeight="SemiBold" FontSize="15"/>
+                                <TextBlock Text="{Binding Description}" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="22,14" Style="{StaticResource Hint}" TextWrapping="Wrap"/>
+        <Grid Margin="22,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="*" MinWidth="250"/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Glass}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Title}" Text="Associated domains"/>
+                    <TextBlock DockPanel.Dock="Top" Text="Dates use local history when available, otherwise Robtex (UTC). Shared hosting can associate unrelated domains." Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,5,0,12"/>
+                    <DataGrid x:Name="Domains" SelectionChanged="DomainSelected">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Domain" Binding="{Binding Domain}" ElementStyle="{StaticResource CellText}" Width="*" MinWidth="141"/>
+                            <DataGridTextColumn Header="Tag" Binding="{Binding Tag}" Width="101"/>
+                            <DataGridTextColumn Header="First seen" Binding="{Binding FirstDisplay}" Width="106"/>
+                            <DataGridTextColumn Header="Last seen" Binding="{Binding LastDisplay}" Width="106"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Glass}" Margin="14,0,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Section}" Margin="0,0,0,9" Text="DOMAIN HISTORY"/>
+                        <TextBlock x:Name="Heading" Text="Select a domain" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <Border x:Name="RankBadge" Visibility="Collapsed" CornerRadius="9" Padding="10,5" Margin="0,9,0,0" HorizontalAlignment="Left" Background="{DynamicResource Wash}">
+                            <TextBlock x:Name="DomainRank" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
+                        </Border>
+                        <TextBlock x:Name="History" Margin="0,15,0,12" TextWrapping="Wrap" LineHeight="21" Foreground="{DynamicResource Secondary}"/>
+                        <TextBlock Style="{StaticResource Hint}" TextWrapping="Wrap" Text="Selecting a domain requests its registration date via RDAP. Missing dates are unknown. Only a recent registration earns the BABY tag."/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

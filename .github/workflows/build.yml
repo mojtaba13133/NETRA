@@ -1,0 +1,54 @@
+name: Windows verification
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+      - name: Restore locked dependencies
+        run: dotnet restore NetWatch.sln --locked-mode
+      - name: Build all projects
+        run: dotnet build NetWatch.sln -c Release --no-restore
+      - name: Run unit and integration tests
+        run: dotnet test NetWatch.sln -c Release --no-build
+      - name: Review dependency advisories
+        run: dotnet package list --project NetWatch.sln --include-transitive --vulnerable --no-restore
+      - name: Check offline handbook and embedded data
+        run: |
+          python tools/build_guide.py
+          git diff --exit-code -- docs/guide.html
+      - name: Exercise Windows views
+        run: dotnet run --project tests/NetWatch.Smoke -c Release --no-build -- artifacts/screens
+      - name: Create and rehearse packages
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+        run: |
+          $release = ([xml](Get-Content 'src/NetWatch/NetWatch.csproj' -Raw)).Project.PropertyGroup.Version
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$release") { throw 'Tag differs from desktop version' }
+          ./tools/Publish-NETRA.ps1 -VerifySetup
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: NETRA-Windows-x64
+          path: artifacts/NETRA-*/
+          if-no-files-found: error
+          retention-days: 7

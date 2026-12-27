@@ -1,0 +1,25 @@
+# Validation record for NETRA 2.1.0
+
+| Test | Scope |
+| --- | --- |
+| Release tests | 210 assertions and parameterized cases reported by the .NET test runner, including credential migration, restart, deliberate removal, unreadable data and conflicting edits. |
+| Desktop smoke test | 155 checks in the WPF harness including destination search, the introduction in all three languages, the seven palettes, theme cancellation and persistence, real Persian glyph rendering, links, app icons and all 31 lessons per language. |
+| Installer rehearsal | The isolated installer script installs twice, compares installed bytes with the payload, runs replay and removes the test copy. |
+| Offline replay | 482 benign inputs yielded no medium-or-higher groups. The mixed corpus of 1,301 inputs yielded eight groups, two medium and six high or critical. These fixtures do not estimate real-world accuracy. |
+| Dependency check | The configured NuGet source reported no known vulnerabilities in the scanned direct or transitive packages at review time. This result can change. |
+
+A previous read-only query run against a retained local archive returned 501 search records in 1,584 ms, 501 timeline rows in 15 ms, seven tree roots in 1,048 ms, 85 graph groups in 248 ms and 323 map groups in 1,291 ms. These are query timings for one machine and time range. No saved connection details are included.
+
+The [earlier collector measurements](windows-check.md) document live interaction and regression testing of the investigation pipeline before the NETRA branding change. Keep those observations separate from isolated desktop and installer checks.
+
+## Reproduce the checks
+
+Use the [build instructions](release.md). All normal smoke checks use test data and a temporary directory. For read-only timing on a retained local database, point the smoke harness at an authorized copy.
+
+```powershell
+dotnet run --project tests/NetWatch.Smoke -c Release -- --history-display C:\TestData\copy.db
+```
+
+For a live service, run the published test tool as administrator with `--verify-display`. It opens the live SQLite database read-only, exercises five WPF views and reports aggregate timings. The distinct `--verify-collector` option also restarts the service and interrupts recording. Use it only during a planned test.
+
+Neither offline replay nor a reader test verifies the full elevated installer, a reboot, external provider credentials, firewall recovery under all conditions or behavior on every Windows configuration.

@@ -1,0 +1,14 @@
+[
+  {"id":"R-PATH","condition":"PATH","weight":30,"description":"Runs from a writable or staging folder","attack_ids":["T1071"]},
+  {"id":"R-UNSIGNED","condition":"UNSIGNED","weight":20,"description":"Image has no valid signature","attack_ids":["T1071"]},
+  {"id":"R-MASQ","condition":"MASQ","weight":60,"description":"System image identity or location is unexpected","attack_ids":["T1036.005"]},
+  {"id":"R-ORIGNAME","condition":"ORIGNAME","weight":35,"description":"PE metadata identifies a different system tool","attack_ids":["T1036.005"]},
+  {"id":"R-LOLBIN-A","condition":"LOLBIN-A","weight":40,"description":"Network activity by a rarely networked system tool","attack_ids":["T1218","T1105"]},
+  {"id":"R-LOLBIN-B","condition":"LOLBIN-B","weight":15,"description":"Network activity by a dual-use system tool","attack_ids":["T1218","T1105"]},
+  {"id":"R-LOLBIN-C","condition":"LOLBIN-C","weight":5,"description":"Network activity by a script or installer tool","attack_ids":["T1218","T1105"]},
+  {"id":"R-LOLBIN-CMD","condition":"LOLBIN-CMD","weight":15,"description":"Command line contains a network or encoding indicator","attack_ids":["T1218","T1105"]},
+  {"id":"R-PARENT","condition":"PARENT","weight":45,"description":"Document or browser process spawned a networked script tool","attack_ids":["T1059"]},
+  {"id":"R-NEVERNET","condition":"NEVERNET","weight":40,"description":"Application is on the rarely networked list","attack_ids":["T1071"]},
+  {"id":"R-NEWFILE","condition":"NEWFILE","weight":25,"description":"Recently written image made its first connection","attack_ids":["T1071"]},
+  {"id":"R-MOTW","condition":"MOTW","weight":10,"description":"Unsigned image has an Internet zone mark","attack_ids":["T1071"]}
+]

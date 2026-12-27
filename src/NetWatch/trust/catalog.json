@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "win-ctl-updater",
+      "vendor": "Microsoft",
+      "category": "Windows & Windows Update",
+      "tenancy": "single_vendor",
+      "abuse_risk": "low",
+      "match": {
+        "domains": [
+          "ctldl.windowsupdate.com"
+        ],
+        "suffixes": [],
+        "cidrs": [],
+        "ports": [
+          80,
+          443
+        ]
+      },
+      "process": {
+        "signers": [
+          "Microsoft Corporation",
+          "Microsoft Windows",
+          "Microsoft Windows Publisher"
+        ],
+        "path_prefixes": [
+          "C:\\Windows\\System32\\"
+        ],
+        "names": [
+          "svchost.exe"
+        ]
+      },
+      "source": "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/certificate-trust",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "ms-entra",
+      "vendor": "Microsoft",
+      "category": "Microsoft 365 / Entra",
+      "tenancy": "single_vendor",
+      "abuse_risk": "low",
+      "match": {
+        "domains": [
+          "login.microsoftonline.com",
+          "outlook.office.com"
+        ],
+        "suffixes": [],
+        "cidrs": [],
+        "ports": [
+          443
+        ]
+      },
+      "process": {
+        "signers": [
+          "Microsoft Corporation",
+          "Microsoft Windows",
+          "Microsoft Windows Publisher"
+        ],
+        "path_prefixes": [
+          "C:\\Program Files\\Microsoft Office\\",
+          "C:\\Program Files (x86)\\Microsoft Office\\",
+          "C:\\Program Files\\WindowsApps\\MSTeams_",
+          "C:\\Program Files\\Microsoft OneDrive\\"
+        ],
+        "names": [
+          "outlook.exe",
+          "ms-teams.exe",
+          "onedrive.exe"
+        ]
+      },
+      "source": "https://learn.microsoft.com/en-us/microsoft-365/Enterprise/urls-and-ip-address-ranges?view=o365-worldwide",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "ms-edge",
+      "vendor": "Microsoft",
+      "category": "Browsers & updaters",
+      "tenancy": "single_vendor",
+      "abuse_risk": "low",
+      "match": {
+        "domains": [
+          "msedge.api.cdp.microsoft.com"
+        ],
+        "suffixes": [],
+        "cidrs": [],
+        "ports": [
+          443
+        ]
+      },
+      "process": {
+        "signers": [
+          "Microsoft Corporation",
+          "Microsoft Windows",
+          "Microsoft Windows Publisher"
+        ],
+        "path_prefixes": [
+          "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\",
+          "C:\\Program Files (x86)\\Microsoft\\Edge\\",
+          "C:\\Program Files\\Microsoft\\Edge\\"
+        ],
+        "names": [
+          "MicrosoftEdgeUpdate.exe",
+          "msedge.exe"
+        ]
+      },
+      "source": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-security-endpoints",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "ms-defender",
+      "vendor": "Microsoft",
+      "category": "Security software",
+      "tenancy": "single_vendor",
+      "abuse_risk": "low",
+      "match": {
+        "domains": [
+          "wdcp.microsoft.com"
+        ],
+        "suffixes": [
+          "wdcp.microsoft.com"
+        ],
+        "cidrs": [],
+        "ports": [
+          443
+        ]
+      },
+      "process": {
+        "signers": [
+          "Microsoft Corporation",
+          "Microsoft Windows",
+          "Microsoft Windows Publisher"
+        ],
+        "path_prefixes": [
+          "C:\\Program Files\\Windows Defender\\",
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\"
+        ],
+        "names": [
+          "MsMpEng.exe",
+          "MpCmdRun.exe"
+        ]
+      },
+      "source": "https://learn.microsoft.com/en-us/defender-endpoint/configure-network-connections-microsoft-defender-antivirus",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "github",
+      "vendor": "GitHub",
+      "category": "GitHub & code hosting",
+      "tenancy": "multi_tenant",
+      "abuse_risk": "high",
+      "match": {
+        "domains": [
+          "raw.githubusercontent.com",
+          "github-releases.githubusercontent.com",
+          "objects.githubusercontent.com"
+        ],
+        "suffixes": [],
+        "cidrs": [],
+        "ports": [
+          443
+        ]
+      },
+      "process": {
+        "signers": [
+          "GitHub, Inc.",
+          "GitHub, Inc",
+          "GitHub Inc."
+        ],
+        "path_prefixes": [
+          "C:\\Program Files\\GitHub Desktop\\",
+          "C:\\Program Files\\GitHub CLI\\"
+        ],
+        "names": [
+          "GitHubDesktop.exe",
+          "gh.exe"
+        ]
+      },
+      "source": "https://docs.github.com/en/code-security/reference/supply-chain-security/automatic-dependency-submission",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "github-api",
+      "vendor": "GitHub",
+      "category": "GitHub & code hosting",
+      "tenancy": "multi_tenant",
+      "abuse_risk": "high",
+      "match": {
+        "domains": [
+          "api.github.com",
+          "github.com"
+        ],
+        "suffixes": [],
+        "cidrs": [],
+        "ports": [
+          443
+        ]
+      },
+      "process": {
+        "signers": [
+          "GitHub, Inc.",
+          "GitHub, Inc",
+          "GitHub Inc."
+        ],
+        "path_prefixes": [
+          "C:\\Program Files\\GitHub Desktop\\",
+          "C:\\Program Files\\GitHub CLI\\"
+        ],
+        "names": [
+          "GitHubDesktop.exe",
+          "gh.exe"
+        ]
+      },
+      "source": "https://docs.github.com/en/copilot/reference/copilot-allowlist-reference",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "openai",
+      "vendor": "OpenAI",
+      "category": "AI services",
+      "tenancy": "multi_tenant",
+      "abuse_risk": "high",
+      "match": {
+        "domains": [
+          "api.openai.com",
+          "chatgpt.com"
+        ],
+        "suffixes": [],
+        "cidrs": [],
+        "ports": [
+          443
+        ]
+      },
+      "process": {
+        "signers": [
+          "OpenAI, LLC",
+          "OpenAI OpCo, LLC",
+          "OpenAI"
+        ],
+        "path_prefixes": [
+          "C:\\Program Files\\WindowsApps\\OpenAI.ChatGPT",
+          "C:\\Program Files\\OpenAI\\"
+        ],
+        "names": [
+          "ChatGPT.exe"
+        ]
+      },
+      "source": "https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "ms-cloud",
+      "vendor": "Microsoft",
+      "category": "Cloud storage & file sharing",
+      "tenancy": "multi_tenant",
+      "abuse_risk": "high",
+      "match": {
+        "domains": [],
+        "suffixes": [
+          "sharepoint.com",
+          "onedrive.com",
+          "azureedge.net",
+          "blob.core.windows.net"
+        ],
+        "cidrs": [],
+        "ports": [
+          443
+        ]
+      },
+      "process": {
+        "signers": [
+          "Microsoft Corporation",
+          "Microsoft Windows",
+          "Microsoft Windows Publisher"
+        ],
+        "path_prefixes": [
+          "C:\\Program Files\\Microsoft OneDrive\\",
+          "C:\\Program Files (x86)\\Microsoft OneDrive\\"
+        ],
+        "names": [
+          "onedrive.exe"
+        ]
+      },
+      "source": "https://learn.microsoft.com/en-us/microsoft-365/Enterprise/urls-and-ip-address-ranges?view=o365-worldwide",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "sslip",
+      "vendor": "sslip.io",
+      "category": "IP mapping services",
+      "tenancy": "dual_use",
+      "abuse_risk": "high",
+      "match": {
+        "domains": [
+          "sslip.io"
+        ],
+        "suffixes": [
+          "sslip.io"
+        ],
+        "cidrs": [],
+        "ports": [
+          80,
+          443
+        ]
+      },
+      "process": {
+        "signers": [],
+        "path_prefixes": [],
+        "names": []
+      },
+      "source": "https://sslip.io/",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "pastebin",
+      "vendor": "Pastebin",
+      "category": "Paste sites",
+      "tenancy": "dual_use",
+      "abuse_risk": "high",
+      "match": {
+        "domains": [
+          "pastebin.com"
+        ],
+        "suffixes": [
+          "pastebin.com"
+        ],
+        "cidrs": [],
+        "ports": [
+          80,
+          443
+        ]
+      },
+      "process": {
+        "signers": [],
+        "path_prefixes": [],
+        "names": []
+      },
+      "source": "https://attack.mitre.org/techniques/T1102/",
+      "checked": "2026-12-21"
+    }
+  ]
+}

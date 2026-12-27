@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1394 420">
+  <title>NETRA logo</title>
+  <defs><linearGradient id="brand" x1="78" y1="340" x2="434" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#00E875"/><stop offset=".5" stop-color="#00DCC4"/><stop offset="1" stop-color="#00C8F3"/></linearGradient></defs>
+  <g transform="translate(-10 -7) scale(.85)" fill="url(#brand)">
+    <path d="M119 156 256 74 393 156 M119 356 256 438 393 356" fill="none" stroke="url(#brand)" stroke-width="24" stroke-linejoin="miter" stroke-linecap="round"/>
+    <circle cx="119" cy="156" r="20"/><circle cx="393" cy="156" r="20"/><circle cx="119" cy="356" r="20"/><circle cx="393" cy="356" r="20"/>
+    <path fill-rule="evenodd" d="M74 256 Q150 172 256 136 Q362 172 438 256 Q362 340 256 376 Q150 340 74 256Z M111 256 Q180 187 256 168 Q332 187 401 256 Q332 325 256 344 Q180 325 111 256Z"/>
+    <g fill="none" stroke="url(#brand)" stroke-width="14" stroke-linecap="round">
+      <path d="M186 263 C186 224 217 201 256 201 C295 201 326 224 326 263"/>
+      <path d="M215 294 V258 C215 235 231 226 256 226 C281 226 297 235 297 258 V294"/>
+      <path d="M242 309 V261 C242 251 248 246 256 246 C264 246 270 251 270 261 V300"/>
+    </g>
+  </g>
+  <g fill="#F3F8FC" transform="translate(420 126) scale(1.13)">
+    <path d="M0 0 H33 L111 93 V0 H146 V150 H112 L35 57 V150 H0Z"/>
+    <path d="M170 0 H293 V32 H207 V58 H285 V90 H207 V118 H294 V150 H170Z"/>
+    <path d="M313 0 H449 V34 H399 V150 H363 V34 H313Z"/>
+    <path fill-rule="evenodd" d="M470 0 H548 C589 0 611 22 611 56 C611 82 599 99 575 107 L619 150 H572 L534 112 H506 V150 H470Z M506 32 V81 H546 C565 81 575 72 575 56 C575 40 565 32 546 32Z"/>
+    <path transform="translate(24 0)" fill-rule="evenodd" d="M683 0 H722 L787 150 H748 L736 120 H669 L657 150 H619Z M681 90 H724 L702 37Z"/>
+  </g>
+</svg>

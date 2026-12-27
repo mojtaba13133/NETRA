@@ -1,0 +1,21 @@
+{
+  "imageKeys": [],
+  "domains": [],
+  "ports": [
+    123
+  ],
+  "publisherAsns": {
+    "Microsoft Corporation": [
+      8075
+    ],
+    "Microsoft Windows": [
+      8075
+    ],
+    "Microsoft Windows Publisher": [
+      8075
+    ],
+    "Google LLC": [
+      15169
+    ]
+  }
+}

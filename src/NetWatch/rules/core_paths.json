@@ -1,0 +1,7 @@
+{
+  "svchost": ["System32","SysWOW64"],
+  "smss": ["System32"], "wininit": ["System32"], "csrss": ["System32"],
+  "services": ["System32"], "lsass": ["System32"], "winlogon": ["System32"],
+  "lsm": ["System32"], "taskhost": ["System32"], "taskhostw": ["System32"],
+  "explorer": [""]
+}

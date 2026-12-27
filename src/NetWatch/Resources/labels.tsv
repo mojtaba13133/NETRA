@@ -1,0 +1,660 @@
+Behaviour rules	الگوهای رفتاری	قواعد السلوك
+Detector settings	تنظیم قوانین هشدار	إعدادات الكشف
+Digest	گزارش روزانه	الموجز اليومي
+Trust review	بررسی ارتباط‌های آشنا	مراجعة الثقة
+Export CSV	ذخیرهٔ جدول با فرمت CSV	تصدير CSV
+A verifiable indicator can matter during learning. This quiet banner shows it early without an interruption. Disable Preliminary banner in Detector settings.	حتی در دوره یادگیری ممکن است نشانه‌ای قابل بررسی پیدا شود. این نوار بدون ایجاد وقفه آن را زودتر نشان می‌دهد. از تنظیمات تشخیص می‌توانید آن را خاموش کنید.	قد تظهر مؤشرات قابلة للتحقق أثناء التعلم. يعرضها هذا الشريط مبكرًا دون مقاطعتك. يمكنك تعطيله من إعدادات الكشف.
+Next ›	بعدی ›	التالي ›
+‹ Back	‹ قبلی	‹ السابق
+Restart	شروع دوبارهٔ یادگیری	إعادة البدء
+End early	پایان یادگیری	إنهاء مبكر
++ 1 day	یک روز بیشتر	يوم إضافي
+Severity	شدت هشدار	الخطورة
+Status	وضعیت	الحالة
+Detector	دلیل هشدار	الكاشف
+Process	برنامه	العملية
+Search	جست‌وجو	بحث
+Time	زمان	الوقت
+Evidence	شواهد	الأدلة
+Score	امتیاز بررسی	الدرجة
+Title	شرح رویداد	العنوان
+Destination	مقصد	الوجهة
+No matching items	موردی پیدا نشد	لا توجد نتائج مطابقة
+Open learning findings →	دیدن رویدادهای دورهٔ یادگیری	عرض نتائج التعلم ←
+Acknowledge	خوانده شد	اطّلعت
+Explain score	امتیاز چطور محاسبه شد؟	شرح الدرجة
+Verify facts	توضیح هشدار	فحص الأدلة
+Confirm	تأیید تهدید	تأكيد
+Mark as normal…	ثبت به‌عنوان رفتار عادی…	تحديد كعادي…
+Timeline	ترتیب زمانی	الخط الزمني
+Process details	مشخصات برنامه	تفاصيل العملية
+Contain…	محدود کردن برنامه…	احتواء…
+Block…	مسدود کردن…	حظر…
+Copy JSON	کپی JSON	نسخ JSON
+Facts · use Verify facts for commands and connections	روی «توضیح هشدار» بزنید تا دلیل و روش بررسی را ببینید.	اختر فحص الأدلة لرؤية الأوامر والاتصالات.
+Open snapshot	باز کردن مدارک ذخیره‌شده	فتح اللقطة
+Copy folder	کپی پوشه	نسخ المجلد
+Open PCAP	باز کردن فایل بسته‌ها	فتح PCAP
+Copy path	کپی مسیر	نسخ المسار
+Open feed record ↗	دیدن گزارش منبع ↗	فتح سجل المصدر ↗
+Evidence charts	نمودار شواهد	مخططات الأدلة
+JSON	JSON	JSON
+Inferences · weights	نشانه‌ها و تأثیر هرکدام	الاستنتاجات والأوزان
+Each detector contributes its largest recent weight. The final score combines them multiplicatively.	برای هر نشانه، بالاترین امتیاز اخیر در نظر گرفته می‌شود. در «امتیاز چطور محاسبه شد؟» می‌توانید روش محاسبه را ببینید.	تُدمج أعلى الأوزان الحديثة لكل كاشف بضرب القيم المتممة لها.
+NETRA · Behaviour rules	NETRA · قوانین رفتاری	NETRA · قواعد السلوك
+Tune the detection thresholds for this device. All analysis runs locally.	آستانه‌های تشخیص را برای این دستگاه تنظیم کنید. تحلیل روی همین دستگاه انجام می‌شود.	اضبط حدود الكشف لهذا الجهاز. يجري التحليل محليًا.
+Apply settings	اعمال تنظیمات	تطبيق الإعدادات
+Cancel	لغو	إلغاء
+Restore defaults	بازگشت به پیش‌فرض	استعادة الإعدادات
+NETRA · Behaviour evidence	NETRA · شواهد رفتاری	NETRA · أدلة السلوك
+Behaviour evidence	نشانه‌های رفتاری	أدلة السلوك
+Close	بستن	إغلاق
+Show timeline	دیدن ترتیب رویدادها	عرض الخط الزمني
+NETRA · Investigate	NETRA · بررسی ارتباط‌ها	NETRA · استقصاء الاتصالات
+Process tree	درخت برنامه‌ها	شجرة العمليات
+Graph	نمودار ارتباط‌ها	رسم العلاقات
+Map	نقشه	الخريطة
+Investigate	بررسی ارتباط‌ها	الاستقصاء
+Enter fields or free text. Press Enter to search.	نام برنامه، دامنه یا IP را بنویسید و Enter بزنید.	اكتب مرشّحًا أو نصًا واضغط Enter.
+Search by process, domain, IP, hash or score…	جست‌وجو با نام برنامه، دامنه، IP، هش یا امتیاز…	ابحث عن عملية أو نطاق أو IP أو بصمة أو درجة…
+Syntax	روش جست‌وجو	صيغة البحث
+Save search	ذخیره جست‌وجو	حفظ البحث
+Saved ▾	جست‌وجوهای ذخیره‌شده ▾	المحفوظات ▾
+Reset	بازگشت به حالت اول	إعادة ضبط
+Previous	قبلی	السابق
+Next	بعدی	التالي
+Reset zoom	بازگشت به نمای کامل	إعادة التكبير
+Connection activity	زمان و حجم ارتباط‌ها	نشاط الاتصالات
+Drag across the chart to zoom	برای بزرگ‌نمایی، روی بازهٔ دلخواه بکشید.	اسحب على الرسم للتكبير
+Type	نوع	النوع
+Local time	زمان محلی	الوقت المحلي
+Domain	دامنه	النطاق
+Address	نشانی IP	العنوان
+Port	پورت	المنفذ
+Proto	پروتکل	البروتوكول
+Sent ↑	ارسال ↑	إرسال ↑
+Recv ↓	دریافت ↓	استقبال ↓
+Risk	میزان خطر	المخاطر
+JA4	JA4	JA4
+JA3	JA3	JA3
+SNI	SNI	SNI
+JA3S	JA3S	JA3S
+Server hash	هش سرور	بصمة الخادم
+ALPN	ALPN	ALPN
+TLS	TLS	TLS
+Detected	تشخیص	المكتشف
+Details	جزئیات	التفاصيل
+Signature	امضا	التوقيع
+PID	PID	PID
+SHA-256	SHA-256	SHA-256
+Scope	محدوده	النطاق
+Country	کشور	البلد
+ASN	ASN	ASN
+No matching observations in this window	در این بازه نتیجه‌ای نیست	لا نتائج في هذه الفترة
+Open timeline	نمایش ترتیب رویدادها	فتح الخط الزمني
+Process ancestry	برنامه‌های آغازگر	العمليات الأصلية
+Min bytes	حداقل حجم به بایت	أقل عدد بايت
+Top nodes	تعداد گره‌ها	عدد العقد
+Apply	اعمال	تطبيق
+Live · 10 s	به‌روزرسانی هر ۱۰ ثانیه	مباشر · ١٠ ث
+● Observed	● مشاهده	● ملاحظة
+● Low	● کم	● منخفض
+● Medium	● متوسط	● متوسط
+● High	● زیاد	● مرتفع
+● Critical	● بحرانی	● حرج
+Countries	کشورها	البلدان
+NETRA · Trust review	NETRA · بررسی اعتماد	NETRA · مراجعة الثقة
+Manage profile	مدیریت موارد مورد اعتماد	إدارة الملف
+Reading local observations…	در حال خواندن سوابق این سیستم…	قراءة السجلات المحلية…
+Continue →	ادامه ←	متابعة ←
+Back	بازگشت	رجوع
+Skip review	بعداً بررسی می‌کنم	تخطّي المراجعة
+LOCAL ANALYSIS	بررسی روی همین رایانه	تحليل محلي
+Review decisions stay on this device. You can undo them in Manage profile.	تصمیم‌ها روی این دستگاه می‌مانند. از مدیریت نمایه می‌توانید آن‌ها را برگردانید.	تبقى القرارات على هذا الجهاز. يمكنك التراجع عنها من إدارة الملف.
+Preparing review	آماده‌سازی بررسی	تجهيز المراجعة
+IP intelligence	بررسی نشانی IP	معلومات IP
+IP INTELLIGENCE	اطلاعات IP	معلومات IP
+Associated domains	دامنه‌های مرتبط با این IP	النطاقات المرتبطة
+Dates use local history when available, otherwise Robtex (UTC). Shared hosting can associate unrelated domains.	تاریخ‌ها از سابقه محلی یا در نبود آن از Robtex با زمان UTC هستند. میزبانی مشترک ممکن است دامنه‌های نامرتبط را کنار هم نشان دهد.	يستخدم السجل المحلي أو تواريخ Robtex بتوقيت UTC عند غيابه. قد تجمع الاستضافة المشتركة نطاقات غير مرتبطة.
+Tag	برچسب	الوسم
+First seen	اولین مشاهده	أول ظهور
+Last seen	آخرین مشاهده	آخر ظهور
+DOMAIN HISTORY	سابقهٔ دامنه	سجل النطاق
+Select a domain	یک دامنه را انتخاب کنید	اختر نطاقًا
+Selecting a domain requests its registration date via RDAP. Missing dates are unknown. Only a recent registration earns the BABY tag.	انتخاب دامنه، تاریخ ثبت را از RDAP می‌پرسد. برچسب BABY فقط برای دامنه‌ای با تاریخ ثبت جدید و معلوم است.	عند اختيار نطاق يُطلب تاريخ تسجيله من RDAP. تظهر علامة BABY للنطاقات ذات تاريخ التسجيل الحديث المعروف فقط.
+NETRA · Network monitor	NETRA · پایش شبکه	NETRA · مراقبة الشبكة
+NETRA	NETRA	NETRA
+Spamhaus DROP	Spamhaus DROP	Spamhaus DROP
+Update list	به‌روزرسانی فهرست	تحديث القائمة
+Download public IP ranges for local matching	دریافت بازه‌های عمومی IP برای مقایسه روی دستگاه	تنزيل نطاقات IP العامة للمقارنة محليًا
+Settings	تنظیمات	الإعدادات
+MONITOR	پایش شبکه	المراقبة
+Alerts	هشدارها	التنبيهات
+Overview	نمای کلی	نظرة عامة
+Applications	برنامه‌ها	التطبيقات
+Destinations	مقصدها	الوجهات
+Connections	ارتباط‌ها	الاتصالات
+Reports	گزارش‌ها	التقارير
+Search flows, DNS and alerts · Ctrl+K	نام برنامه، دامنه یا نشانی IP را در رویدادها جست‌وجو کنید. میان‌بر Ctrl+K	بحث الاتصالات وDNS والتنبيهات · Ctrl+K
+SECURITY	مدیریت دسترسی	الأمان
+VirusTotal alerts	هشدار VirusTotal	تنبيهات VirusTotal
+Response	اقدامات حفاظتی	الاستجابة
+Firewall rules	قوانین فایروال	قواعد الجدار
+Allowlist	فهرست مجاز	قائمة السماح
+Exit Lock Down	بازگشت به دسترسی قبلی	إنهاء الإغلاق
+Review or extend	بررسی یا تمدید	مراجعة أو تمديد
+● Health	● وضعیت	● الصحة
+Collector and delivery status	وضعیت جمع‌آوری اطلاعات و ارسال گزارش‌ها	حالة الجمع والإرسال
+Today	امروز	اليوم
+7 days	۷ روز	٧ أيام
+30 days	۳۰ روز	٣٠ يومًا
+Custom	دلخواه	مخصّص
+Auto	خودکار	تلقائي
+Refresh the view every four seconds	هر چهار ثانیه اطلاعات این صفحه را تازه می‌کند.	التحديث كل أربع ثوانٍ
+Refresh view	تازه‌سازی نما	تحديث العرض
+Refresh	تازه‌سازی	تحديث
+From	از	من
+To	تا	إلى
+Last	اخیر	آخر
+Apply days	اعمال بازه	تطبيق الأيام
+View	نمایش	عرض
+VirusTotal	VirusTotal	VirusTotal
+Dismiss	بستن پیام	تجاهل
+Local history · Times shown in local time	سابقه همین دستگاه با زمان محلی	سجل الجهاز بالتوقيت المحلي
+Received	دریافت	المستلم
+Sent	ارسال	المرسل
+Needs review	نیاز به بررسی	بحاجة للمراجعة
+Review →	بررسی ←	مراجعة ←
+Area	سطحی	مساحي
+Line	خطی	خطي
+Bars	میله‌ای	أعمدة
+Network traffic	ترافیک شبکه	حركة الشبكة
+Select a point on the chart to see connections at that time	روی یک نقطه بزنید تا ارتباط‌های همان زمان را ببینید.	اختر نقطة على الرسم لعرض اتصالات ذلك الوقت
+Details →	جزئیات ←	التفاصيل ←
+Traffic by app	مصرف اینترنت برنامه‌ها	الحركة حسب التطبيق
+All connections →	همه ارتباط‌ها ←	كل الاتصالات ←
+Connection review	بررسی ارتباط‌ها	مراجعة الاتصال
+Priority	اولویت	الأولوية
+Application	برنامه	التطبيق
+Signal	نشانه	المؤشر
+No connections in this period. Pick a wider date range or check capture status.	در این بازه ارتباطی ثبت نشده است.	لا توجد اتصالات في الفترة. وسّع الفترة أو تحقّق من حالة الرصد.
+More columns	ستون‌های بیشتر	أعمدة أخرى
+Switch between a summary and all connection fields	بین خلاصه و جزئیات فنی جدول جابه‌جا شوید.	التبديل بين الملخص وكل الحقول
+Search connections	جست‌وجوی ارتباط‌ها	بحث الاتصالات
+Search app, IP, domain, port or signal	برنامه، IP، دامنه، درگاه یا نشانه	تطبيق أو IP أو نطاق أو منفذ أو مؤشر
+All	همه	الكل
+Flagged	نیاز به بررسی	معلّمة
+Baby domains	دامنه‌های تازه‌ثبت‌شده	نطاقات حديثة
+Uploads	ارسال داده	الرفع
+Regular	ارتباط‌های منظم	منتظمة
+Protocol	پروتکل	البروتوكول
+Owner	مالک شبکه	المالك
+Path	مسیر	المسار
+No matching connections. Try another filter or date range.	موردی پیدا نشد. فیلتر یا بازه را تغییر دهید.	لا توجد اتصالات مطابقة. غيّر المرشّح أو الفترة.
+WHY THIS CONNECTION	دلیل انتخاب این ارتباط	سبب أهمية الاتصال
+ACTIVITY	فعالیت	النشاط
+RECENT CHECKS	آخرین بررسی‌ها	الفحوصات الأخيرة
+Check this IP and associated domains with online providers	سابقهٔ IP، گزارش‌های سوءاستفاده و دامنه‌های مرتبط را ببینید.	فحص IP والنطاقات المرتبطة عبر خدمات الإنترنت
+Check this destination with VirusTotal	بررسی این مقصد در VirusTotal	فحص الوجهة عبر VirusTotal
+EXECUTABLE	فایل برنامه	الملف التنفيذي
+View app	نمایش برنامه	عرض التطبيق
+Copy details	کپی جزئیات	نسخ التفاصيل
+Export all connections	خروجی همه ارتباط‌ها	تصدير كل الاتصالات
+Hourly activity	فعالیت ساعتی	النشاط حسب الساعة
+7 days through the selected end time · Select an hour to inspect its connections	هفت روز تا پایان بازه. برای دیدن ارتباط‌ها یک ساعت را انتخاب کنید.	سبعة أيام تنتهي في الوقت المحدد. اختر ساعة لفحص اتصالاتها.
+Destination share	سهم مقصدها	حصة الوجهات
+Network owner share	سهم مالکان شبکه	حصة مالكي الشبكة
+Country share	سهم کشورها	حصة البلدان
+Application share	سهم برنامه‌ها	حصة التطبيقات
+Search applications	جست‌وجوی برنامه‌ها	بحث التطبيقات
+Process details…	مشخصات برنامه…	تفاصيل العملية…
+Block application…	مسدودسازی برنامه…	حظر التطبيق…
+Targets	تعداد مقصدها	الوجهات
+Total	مجموع	الإجمالي
+Check domain	بررسی دامنه	فحص النطاق
+Check IP	بررسی IP	فحص IP
+Block IP…	مسدودسازی IP…	حظر IP…
+Search destinations	جست‌وجوی مقصدها	بحث الوجهات
+Check destination	بررسی مقصد	فحص الوجهة
+Block domain…	مسدودسازی دامنه…	حظر النطاق…
+Apps	برنامه‌ها	التطبيقات
+First seen (host)	اولین مشاهده روی این سیستم	أول ظهور على الجهاز
+NETRA · Settings	NETRA · تنظیمات	NETRA · الإعدادات
+General	عمومی	عام
+Storage	ذخیره‌سازی	التخزين
+Export	خروجی	التصدير
+About	درباره	حول
+Detectors	قوانین تشخیص	الكشف
+Threat feeds	فهرست‌های تهدید	مصادر التهديدات
+Packets	تحلیل بسته‌ها	الحزم
+Save changes	ذخیره تغییرات	حفظ التغييرات
+Windows encrypts your keys for this account and keeps them across updates.	کلیدها برای حساب ویندوز شما رمزگذاری می‌شوند. بعد از به‌روزرسانی لازم نیست دوباره آن‌ها را وارد کنید.	تُشفّر المفاتيح لحساب ويندوز الحالي وتبقى محفوظة بعد التحديث.
+Domain popularity	رتبهٔ سایت‌ها از نظر محبوبیت	شيوع النطاق
+Tranco, DistriNet KU Leuven	Tranco, DistriNet KU Leuven	Tranco, DistriNet KU Leuven
+Compare names with a public ranking on this device. Popularity helps interpret DNS patterns. Shared and dual-use services keep their normal checks.	با رتبه‌بندی عمومی روی دستگاه مقایسه کنید. محبوبیت برای تفسیر DNS مفید است. سرویس‌های مشترک و چندمنظوره همچنان بررسی می‌شوند.	قارن الأسماء بترتيب عام محليًا لفهم أنماط DNS. تظل الخدمات المشتركة ومتعددة الاستخدامات خاضعة للفحص.
+Use local rankings in detection and domain details	هنگام بررسی دامنه‌ها، رتبهٔ آن‌ها را هم در نظر بگیر	استخدام الترتيب المحلي في الكشف وتفاصيل النطاق
+Download updates monthly from tranco-list.eu	فهرست Tranco را هر ماه به‌روز کن	تنزيل شهري من tranco-list.eu
+A download retrieves the public ZIP. No host observations are sent. The local list works offline.	فقط فایل عمومی ZIP دریافت می‌شود. سوابق دستگاه ارسال نمی‌شوند. فهرست بدون اینترنت هم قابل استفاده است.	يُنزل ملف ZIP العام دون إرسال سجلات الجهاز. تعمل القائمة دون إنترنت.
+Top ranks to keep · 1 to 1,000,000	تعداد رتبه‌های برتر از ۱ تا ۱ میلیون	عدد المراتب الأولى من ١ إلى مليون
+Clear list	پاک کردن فهرست	مسح القائمة
+Download now	دریافت اکنون	تنزيل الآن
+Download and clear take effect immediately. Save changes to keep the switches and rank limit.	دریافت و حذف فوری است. برای نگهداری انتخاب‌ها و سقف رتبه، تغییرات را ذخیره کنید.	يتم التنزيل والمسح فورًا. احفظ التغييرات للاحتفاظ بالخيارات وحد الترتيب.
+Investigation tools	ابزار بررسی ارتباط‌ها	أدوات الاستقصاء
+Enable search, timeline, tree and graph	جست‌وجو، ترتیب زمانی، درخت برنامه‌ها و نمودار ارتباط‌ها را فعال کن	تفعيل البحث والخط الزمني والشجرة والرسم
+Show the local connection map	نقشهٔ مقصدها را نمایش بده	عرض خريطة الاتصالات
+About NETRA	درباره NETRA	حول NETRA
+NETRA 2.1.0 · GPL-3.0 · Windows x64	NETRA 2.1.0 · GPL-3.0 · Windows x64	NETRA 2.1.0 · GPL-3.0 · Windows x64
+Ranking data is optional and subject to its providers’ terms, including restrictions on commercial use. Source and list history at tranco-list.eu.	رتبه‌بندی اختیاری و تابع شرایط ارائه‌دهنده از جمله محدودیت استفاده تجاری است. سابقه و منبع در tranco-list.eu است.	بيانات الترتيب اختيارية وتخضع لشروط المزوّد ومنها قيود الاستخدام التجاري. المصدر والسجل على tranco-list.eu.
+Local history	سوابق این رایانه	السجل المحلي
+Database + WAL	حجم پایگاه داده و فایل تغییرات	قاعدة البيانات وWAL
+Recorded flows	ارتباط‌های ثبت‌شده	الاتصالات المسجّلة
+DNS queries	درخواست‌های DNS	استعلامات DNS
+Reset defaults	بازیابی پیش‌فرض	استعادة الإعدادات
+Retention	مدت نگهداری اطلاعات	الاحتفاظ بالبيانات
+Summarize old events hourly and expire history	از رویدادهای قدیمی فقط خلاصهٔ ساعتی را نگه دار	تلخيص الأحداث القديمة بالساعة وحذف السجلات المنتهية
+Raw history · days	نگهداری جزئیات (روز)	السجل الخام · أيام
+Hourly history · days	نگهداری خلاصهٔ ساعتی (روز)	السجل الساعي · أيام
+Local hour · 0–23	ساعت محلی از ۰ تا ۲۳	الساعة المحلية ٠–٢٣
+Reclaim free space weekly during this hour	آزادسازی هفتگی فضا در این ساعت	استعادة المساحة أسبوعيًا في هذه الساعة
+Alerts are kept indefinitely. Retention applies to flow and DNS events. Dashboard samples retain their own 60-day window.	هشدارها ماندگارند. این تنظیم برای ارتباط و DNS است. نمونه‌های داشبورد ۶۰ روز نگهداری می‌شوند.	تبقى التنبيهات محفوظة. تنطبق المدة على الاتصالات وDNS. تبقى عينات اللوحة ٦٠ يومًا.
+Event capture	ثبت رویدادها	تسجيل الأحداث
+Track connection lifetimes	زمان شروع و پایان هر ارتباط را ثبت کن	تتبع مدة الاتصالات
+Record DNS queries	درخواست‌های DNS را ذخیره کن	تسجيل استعلامات DNS
+TCP idle · s	بیکاری TCP · ثانیه	خمول TCP · ثوانٍ
+UDP idle · s	بیکاری UDP · ثانیه	خمول UDP · ثوانٍ
+Short flow · ms	ارتباط کوتاه · میلی‌ثانیه	اتصال قصير · مللي ثانية
+DNS dedup · ms	حذف تکرار DNS · میلی‌ثانیه	إزالة تكرار DNS · مللي ثانية
+Log DNS provider diagnostics locally	ثبت اطلاعات عیب‌یابی DNS روی دستگاه	تسجيل تشخيص DNS محليًا
+Diagnostics include names, status, process IDs and field names for events 3006, 3008 and 3020. Leave off for normal use.	عیب‌یابی شامل نام، وضعیت، شناسه پردازش و نام فیلد رویدادهای 3006، 3008 و 3020 است. در حالت معمول خاموش باشد.	يشمل التشخيص الأسماء والحالة ومعرّفات العمليات وأسماء الحقول للأحداث 3006 و3008 و3020. اتركه معطّلًا في الاستخدام العادي.
+Delivery	ارسال گزارش‌ها	الإرسال
+Alerts may contain paths, arguments and destination addresses. A paused queue resumes on the chosen endpoint. Use TLS outside trusted networks.	هشدار ممکن است مسیر، آرگومان یا نشانی مقصد داشته باشد. ارسال‌های معوق به مقصد انتخابی ادامه می‌یابند. خارج از شبکه معتمد از TLS استفاده کنید.	قد تتضمن التنبيهات مسارات ووسائط وعناوين. يُستأنف إرسال الطابور للوجهة المختارة. استخدم TLS خارج الشبكات الموثوقة.
+Daily JSON Lines in the local export folder	ذخیره روزانه JSON Lines در پوشه خروجی	حفظ JSON Lines يوميًا في مجلد التصدير
+Rotate after (MB)	حد حجم فایل (MB)	تدوير الملف بعد (MB)
+Also send hourly traffic summaries, including internal peers	ارسال خلاصه ساعتی ترافیک شامل مقصدهای داخلی	إرسال ملخصات ساعية تشمل الوجهات الداخلية
+Syslog · RFC 5424	Syslog · RFC 5424	Syslog · RFC 5424
+Collector host, port and transport	میزبان، درگاه و نوع ارتباط	المضيف والمنفذ وبروتوكول النقل
+Use a CEF message body	استفاده از قالب CEF	استخدام صيغة CEF
+Splunk HTTP Event Collector	Splunk HTTP Event Collector	Splunk HTTP Event Collector
+HTTPS event URL · https://collector.example:8088/services/collector/event	HTTPS event URL · https://collector.example:8088/services/collector/event	HTTPS event URL · https://collector.example:8088/services/collector/event
+HEC token (DPAPI)	توکن HEC با DPAPI	رمز HEC عبر DPAPI
+Index (optional)	نمایه (اختیاری)	الفهرس (اختياري)
+Test connection	آزمون ارتباط	اختبار الاتصال
+Sends a synthetic event to each selected output. UDP provides no receipt.	برای هر خروجی یک رویداد آزمایشی می‌فرستد. UDP رسید نمی‌دهد.	يرسل حدثًا تجريبيًا لكل مخرج. لا يقدّم UDP إشعار استلام.
+Capture	چه ارتباط‌هایی نمایش داده شوند؟	الرصد
+Hide internal traffic in reports (display only)	ارتباط‌های داخل شبکهٔ محلی را در گزارش‌ها پنهان کن	إخفاء الحركة الداخلية في التقارير للعرض فقط
+Include loopback traffic on this device	ارتباط برنامه‌های همین رایانه با یکدیگر را هم ثبت کن	تضمين اتصالات الجهاز بنفسه
+Allow online lookups	اجازهٔ بررسی آنلاین را می‌دهم	السماح بالاستعلام عبر الإنترنت
+Reputation and history	بررسی اعتبار و سابقه	السمعة والسجل
+Online lookups share IPs or domains with enabled providers. Opening IP intelligence uses Robtex. Domain age requires separate consent in Threat feeds. Spamhaus DROP downloads a public list for local matching.	با روشن کردن این گزینه، IP یا نام دامنه برای سرویس‌های انتخابی شما فرستاده می‌شود. برای دیدن سابقهٔ IP از Robtex استفاده می‌کنیم. برای بررسی تاریخ ثبت دامنه باید در بخش فهرست‌های امنیتی جداگانه اجازه بدهید. فهرست Spamhaus DROP روی رایانهٔ خودتان بررسی می‌شود.	يرسل الاستعلام عنوان IP أو النطاق للمزوّدين المفعّلين. تستخدم معلومات IP خدمة Robtex. يتطلب عمر النطاق موافقة منفصلة في مصادر التهديدات. تُنزّل قائمة Spamhaus DROP للمقارنة محليًا.
+VirusTotal API key	کلید API VirusTotal	مفتاح VirusTotal API
+Optional · virustotal.com	اختیاری · virustotal.com	اختياري · virustotal.com
+Vt API key	کلید VirusTotal	مفتاح VirusTotal
+AbuseIPDB API key	کلید API AbuseIPDB	مفتاح AbuseIPDB API
+Optional · abuseipdb.com	اختیاری · abuseipdb.com	اختياري · abuseipdb.com
+Abuse API key	کلید AbuseIPDB	مفتاح AbuseIPDB
+IP-DB API key	کلید API IP-DB	مفتاح IP-DB API
+Optional · ip-db.com	اختیاری · ip-db.com	اختياري · ip-db.com
+IpDb API key	کلید IP-DB	مفتاح IP-DB
+Baby domain window	حداکثر سن دامنهٔ تازه	مدة اعتبار النطاق حديثًا
+days since registration (1–3650)	روز از ثبت (۱ تا ۳۶۵۰)	يومًا منذ التسجيل (١–٣٦٥٠)
+Check recent destinations with VirusTotal every 3 minutes	هر ۳ دقیقه یکی از مقصدهای اخیر را با VirusTotal بررسی کن	فحص الوجهات الأخيرة عبر VirusTotal كل ٣ دقائق
+Look up country and owner via ipwho.is	کشور و مالک IP را به‌صورت خودکار پیدا کن	معرفة البلد والمالك عبر ipwho.is
+Excluded IP ranges	محدوده‌های IP که ثبت نمی‌شوند	نطاقات IP المستثناة
+CIDR · applies to new traffic	CIDR · برای ترافیک جدید	CIDR · للحركة الجديدة
+Remove	حذف	إزالة
+Add	افزودن	إضافة
+Hidden domains	دامنه‌های پنهان	النطاقات المخفية
+Includes subdomains in saved history	شامل زیردامنه‌های تاریخچه ذخیره‌شده	يشمل النطاقات الفرعية في السجل المحفوظ
+example.com	example.com	example.com
+Help & training	راهنما و آموزش	الدليل والتدريب
+Getting started	آشنایی با برنامه	البدء
+Language	زبان	اللغة
+Help	راهنما	المساعدة
+Open guide	راهنمای کامل	الدليل الكامل
+Start tour	شروع آموزش	الجولة التعليمية
+Light mode	حالت روشن	الوضع الفاتح
+Dark mode	حالت تیره	الوضع الداكن
+Capture active	پایش روشن است	الرصد نشط
+Capture inactive	پایش متوقف است	الرصد متوقف
+No local list	هنوز فهرستی دریافت نشده است	لا توجد قائمة محلية
+Review queue	در انتظار بررسی	قائمة المراجعة
+Learning findings	رویدادهای دورهٔ یادگیری	نتائج التعلّم
+Observations	رویدادهای عادی	الملاحظات
+All review items	همهٔ موارد	جميع عناصر المراجعة
+All networks	همه شبکه‌ها	جميع الشبكات
+External	اینترنت	خارجي
+Internal	شبکهٔ داخلی	داخلي
+Selection	بازه انتخابی	الفترة المحدّدة
+Last hour	ساعت اخیر	آخر ساعة
+Last 4 hours	۴ ساعت اخیر	آخر ٤ ساعات
+Last 24 hours	۲۴ ساعت اخیر	آخر ٢٤ ساعة
+Last 7 days	۷ روز اخیر	آخر ٧ أيام
+Last 14 days	۱۴ روز اخیر	آخر ١٤ يومًا
+Unknown	نامشخص	غير معروف
+Unattributed	برنامه نامشخص است	غير منسوب
+Connection	ارتباط	اتصال
+Flow	ارتباط شبکه	تدفّق
+Alert	هشدار	تنبيه
+High	زیاد	مرتفع
+Medium	متوسط	متوسط
+Critical	بحرانی	حرج
+Low	کم	منخفض
+Info	اطلاعات	معلومة
+New	جدید	جديد
+Updated	اطلاعات تازه	محدّث
+Acknowledged	خوانده‌شده	تم الاطلاع
+Confirmed	تهدید تأییدشده	مؤكد
+FalsePositive	هشدار اشتباه	إنذار خاطئ
+AutoClosed	بسته‌شده به‌صورت خودکار	أُغلق تلقائيًا
+Monitoring	در حال پایش	المراقبة نشطة
+Detection paused	تشخیص خاموش است	الكشف متوقف
+No findings during this period	رویدادی در این بازه پیدا نشد	لا توجد نتائج لهذه الفترة
+Building your baseline	برنامه در حال یادگیری رفتار معمول این رایانه است	تعلّم النشاط المعتاد
+NETRA is recording which programs connect to each destination. Notifications stay quiet until learning ends.	برنامه ثبت می‌کند که هر برنامه معمولاً با کدام سایت‌ها و سرورها ارتباط دارد. تا پایان این دوره اعلان‌ها بی‌صدا هستند.	يتعلّم البرنامج الوجهات المعتادة لكل تطبيق. تبقى الإشعارات صامتة حتى نهاية التعلّم.
+No matching items. Adjust the dates or filters.	چیزی پیدا نشد. بازهٔ زمانی یا فیلترها را تغییر دهید.	لا نتائج مطابقة. غيّر الفترة أو المرشّحات.
+Only evidence tiers 2 and 3 are visible during review and ramp-up.	در دورهٔ بررسی اولیه فقط موارد مشکوک و موارد دارای شواهد قوی را می‌بینید.	أثناء المراجعة والتفعيل التدريجي يظهر مستويا الأدلة ٢ و٣ فقط.
+Reading retained observations…	در حال خواندن تاریخچه…	قراءة السجل المحلي…
+Communication graph	نمودار ارتباط برنامه‌ها	رسم الاتصالات
+Destination geography	مقصدها روی نقشه	التوزيع الجغرافي للوجهات
+Size by traffic · Natural Earth	اندازه بر اساس ترافیک · Natural Earth	الحجم حسب الحركة · Natural Earth
+Right-click a cell for actions · Double-click to open the timeline	برای دیدن گزینه‌ها روی خانهٔ جدول راست‌کلیک کنید. با دوبار کلیک، رویدادها را به‌ترتیب زمان می‌بینید.	انقر بالزر الأيمن للخيارات أو انقر مرتين لفتح الخط الزمني.
+Click to highlight · Double-click to expand neighbours · Ctrl+click for timeline	برای انتخاب یک مورد روی آن بزنید. با دوبار کلیک ارتباط‌های اطراف آن و با Ctrl و کلیک زمان رویدادها را ببینید.	انقر للتمييز · انقر مرتين للتوسيع · Ctrl ونقرة للخط الزمني
+DNS activity	فعالیت DNS	نشاط DNS
+● Process ■ Peer · Line width by bytes	● پردازش ■ مقصد · ضخامت بر اساس حجم	● عملية ■ وجهة · العرض حسب الحجم
+Search paused	جست‌وجو متوقف شد	البحث متوقف
+Save	ذخیره	حفظ
+Saved on this device.	روی این دستگاه ذخیره شد.	حُفظ على الجهاز.
+Open dashboard	داشبورد	فتح اللوحة
+Settings…	تنظیمات…	الإعدادات…
+Response…	واکنش…	الاستجابة…
+Run VirusTotal check now	بررسی با VirusTotal	فحص VirusTotal الآن
+VirusTotal whitelist…	فهرست مجاز VirusTotal…	قائمة سماح VirusTotal…
+Malicious list…	فهرست موارد مخرب…	قائمة العناصر الضارة…
+Clear threat alert	پاک کردن هشدار	مسح التنبيه
+Start with Windows	اجرا با ویندوز	البدء مع ويندوز
+Exit	خروج	خروج
+Search for this	جست‌وجوی این مورد	البحث عن هذا
+Search for this fingerprint	جست‌وجوی این اثر انگشت	البحث عن هذه البصمة
+Copy fingerprint	کپی اثر انگشت	نسخ البصمة
+Copy value	کپی مقدار	نسخ القيمة
+Copy	کپی	نسخ
+Export visible rows to CSV…	خروجی CSV از ردیف‌های نمایان…	تصدير الصفوف الظاهرة إلى CSV…
+Check on VirusTotal…	بررسی با VirusTotal…	فحص عبر VirusTotal…
+Open alert	باز کردن هشدار	فتح التنبيه
+Unblock selected	رفع مسدودی	رفع الحظر
+Current IPs	نشانی‌های کنونی	عناوين IP الحالية
+Next refresh	تازه‌سازی بعدی	التحديث التالي
+Domain status	وضعیت دامنه	حالة النطاق
+Reason / name	دلیل یا نام	السبب أو الاسم
+Created	زمان ایجاد	تاريخ الإنشاء
+Expires in	انقضا	ينتهي خلال
+Blocked	مسدود	محظور
+Blocked items — Windows Firewall	موارد مسدود در فایروال ویندوز	المحظورات في جدار حماية ويندوز
+No saved searches	جست‌وجوی ذخیره‌شده‌ای نیست	لا أبحاث محفوظة
+Remove current search	حذف جست‌وجوی فعلی	حذف البحث الحالي
+All processes	همهٔ برنامه‌ها	كل العمليات
+Multiple peers	چند مقصد	وجهات متعددة
+Intervals	فاصله‌ها	الفواصل
+Valid	معتبر	صالح
+Unsigned	بدون امضای دیجیتال	غير موقّع
+Invalid	امضای نامعتبر	غير صالح
+Observed	مشاهده‌شده	مرصود
+T3 · Evidence	شواهد قوی	٣ · دليل
+T2 · Suspicious	مشکوک	٢ · مريب
+T1 · Unusual	غیرعادی	١ · غير معتاد
+T0 · Observed	ثبت‌شده	٠ · مرصود
+Observed during learning — not evaluated.	در زمان یادگیری دیده شده و هنوز ارزیابی نشده است.	رُصد أثناء التعلّم ولم يُقيّم بعد.
+Confirmed indicator. Verify the evidence and its context.	نشانه‌ای معتبر پیدا شده است. جزئیات را بررسی کنید.	يوجد مؤشر مؤكّد. تحقّق من الأدلة وسياقها.
+Suspicious activity across independent detector families.	چند نشانهٔ متفاوت این فعالیت را مشکوک کرده‌اند. دلیل‌ها را کنار هم بررسی کنید.	رصدت مجموعات مستقلة من القواعد نشاطًا مريبًا.
+Unusual activity in one detector family.	این رفتار با سابقهٔ همین سیستم فرق دارد. ممکن است اولین استفاده از یک برنامه باشد.	رصدت مجموعة واحدة من القواعد نشاطًا غير معتاد.
+Observed activity with limited evidence.	فعلاً اطلاعات کافی برای نتیجه‌گیری نداریم.	الأدلة المتاحة لهذا النشاط محدودة.
+Runs from a writable or staging folder	فایل از پوشه‌ای اجرا شده که کاربر می‌تواند در آن فایل بسازد یا تغییر دهد.	تشغيل من مجلد مؤقت أو قابل للكتابة
+Image has no valid signature	امضای دیجیتال معتبر برای این فایل پیدا نشد.	الملف بلا توقيع صالح
+System image identity or location is unexpected	نام یا محل فایل با نسخهٔ معمول ویندوز فرق دارد.	هوية أو مسار غير متوقّع لملف نظام
+PE metadata identifies a different system tool	مشخصات داخلی فایل به ابزار دیگری از ویندوز اشاره می‌کند.	تشير بيانات الملف إلى أداة نظام أخرى
+Network activity by a rarely networked system tool	یکی از ابزارهای ویندوز که به‌ندرت از اینترنت استفاده می‌کند به شبکه وصل شد.	اتصال أداة نظام نادرًا ما تستخدم الشبكة
+Network activity by a dual-use system tool	ابزاری از ویندوز که کاربرد عادی هم دارد به شبکه وصل شد.	اتصال أداة نظام مزدوجة الاستخدام
+Network activity by a script or installer tool	یک برنامهٔ نصب یا اجرای اسکریپت به شبکه وصل شد.	اتصال أداة تثبيت أو برمجة نصية
+Command line contains a network or encoding indicator	در دستور اجرای برنامه یک آدرس شبکه یا متن کدگذاری‌شده دیده شد.	أمر التشغيل يحوي مؤشر اتصال أو ترميز
+Document or browser process spawned a networked script tool	مرورگر یا برنامهٔ بازکردن اسناد، یک اسکریپت متصل به شبکه را اجرا کرد.	شغّل متصفح أو مستند أداة نصية متصلة بالشبكة
+Application is on the rarely networked list	این برنامه معمولاً به اینترنت وصل نمی‌شود.	التطبيق نادرًا ما يتصل بالشبكة
+Recently written image made its first connection	فایل به‌تازگی روی سیستم نوشته شده و برای اولین‌بار به شبکه وصل شده است.	أول اتصال لملف حديث الإنشاء
+Unsigned image has an Internet zone mark	فایل امضا ندارد و ویندوز آن را به‌عنوان دانلود اینترنتی علامت‌گذاری کرده است.	ملف غير موقّع يحمل علامة التنزيل من الإنترنت
+System name outside expected path with mismatched signature	نام فایل شبیه فایل ویندوز است، اما محل و امضای آن با نسخهٔ اصلی فرق دارد.	اسم نظام في مسار غير معتاد وتوقيع غير متطابق
+New application and destination pair	این برنامه برای اولین‌بار به این مقصد وصل شده است.	أول اتصال للتطبيق بهذه الوجهة
+First network activity by unsigned image	این اولین ارتباط ثبت‌شده برای فایلی بدون امضای دیجیتال است.	أول اتصال لملف غير موقّع
+External DNS server outside configured resolvers	برنامه از یک سرور DNS خارج از فهرست تنظیم‌شده استفاده کرده است.	خادم DNS خارجي خارج الإعدادات
+Connection on the DNS over TLS port	برنامه روی پورت رایج DNS رمزگذاری‌شده ارتباط برقرار کرده است.	اتصال عبر منفذ DNS المشفّر
+HTTPS connection to a known DNS provider	برنامه به یک سرویس شناخته‌شدهٔ DNS از طریق HTTPS وصل شده است.	اتصال HTTPS بمزوّد DNS
+Preliminary finding	هشدار اولیه	نتيجة أولية
+Inferences	برداشت از این نشانه‌ها	الاستنتاجات
+The evidence folder is no longer available.	پوشهٔ شواهد در دسترس نیست.	مجلد الأدلة غير متاح.
+Could not copy the path.	کپی مسیر انجام نشد.	تعذّر نسخ المسار.
+Choose a default Windows application for PCAPNG files.	برای باز کردن این پیوند، مرورگر پیش‌فرض ویندوز را انتخاب کنید.	اختر تطبيق ويندوز الافتراضي لملفات PCAPNG.
+Could not open the feed record.	باز کردن رکورد منبع ممکن نبود.	تعذّر فتح سجل المصدر.
+Reset the baseline and restart learning?	الگوی عادی پاک و یادگیری از نو آغاز شود؟	هل تريد مسح خط الأساس وبدء التعلّم مجددًا؟
+End learning and review your baseline now?	یادگیری پایان یابد و الگوی عادی بررسی شود؟	هل تنهي التعلّم وتراجع خط الأساس الآن؟
+Score components	سهم هر نشانه در امتیاز	عناصر الدرجة
+Weekly tuning	بازبینی هفتگی	الضبط الأسبوعي
+Suppressions	هشدارهای بی‌صدا	استثناءات التنبيهات
+Behaviour thresholds	آستانه‌های رفتاری	حدود السلوك
+Engine thresholds	معیارهای صدور هشدار	حدود الكشف
+Apply rules	اعمال قواعد	تطبيق القواعد
+Reset all rules	بازنشانی همهٔ قواعد	إعادة ضبط كل القواعد
+Threshold editors save separately. Changes apply to new observations.	آستانه‌ها جدا ذخیره می‌شوند. تغییرها برای رخدادهای بعدی است.	تُحفظ الحدود منفصلة وتُطبّق التغييرات على الأحداث الجديدة.
+Skip learning	عبور از یادگیری	تخطّي التعلّم
+Finish learning now and move to review?	یادگیری پایان یابد و بررسی شروع شود؟	هل تنهي التعلّم وتبدأ المراجعة؟
+Reputation & age	اعتبار و سن	السمعة والعمر
+Behaviour	رفتار	السلوك
+Baseline & collector	رفتار معمول سیستم و وضعیت پایش	خط الأساس والرصد
+Process context	اطلاعات اجرای برنامه	سياق العملية
+Process rules unavailable. Check your rules folder.	قواعد پردازش در دسترس نیست. پوشهٔ قواعد را بررسی کنید.	قواعد العمليات غير متاحة. تحقّق من مجلد القواعد.
+Rules saved.	قواعد ذخیره شد.	حُفظت القواعد.
+Contain process	محدود کردن برنامه	احتواء العملية
+01 Save evidence first	۱   ابتدا شواهد را ذخیره کنید	١   احفظ الأدلة أولًا
+Save process context, tree, network connections, module hashes and signature status, and the executable SHA-256 locally.	مشخصات و درخت پردازش، ارتباط‌ها، هش و امضای ماژول‌ها و SHA-256 فایل اجرایی روی این دستگاه ذخیره می‌شود.	حفظ سياق العملية وشجرتها واتصالاتها وبصمات الوحدات وتوقيعاتها وبصمة SHA-256 للملف التنفيذي محليًا.
+Include the sanitised command line	همراه دستور اجرا پس از پوشاندن اطلاعات حساس	تضمين أمر التشغيل بعد حجب البيانات الحساسة
+Include an encrypted copy of the executable	همراه نسخهٔ رمزگذاری‌شدهٔ فایل اجرایی	إرفاق نسخة مشفّرة من الملف التنفيذي
+Sensitive files stay in the local evidence folder. The optional ZIP uses the known password infected. Handle the sample as unsafe.	فایل‌های حساس در پوشهٔ شواهد محلی می‌مانند. رمز شناخته‌شدهٔ فایل ZIP اختیاری infected است. نمونه را ناامن فرض کنید.	تبقى الملفات الحساسة في مجلد الأدلة المحلي. كلمة مرور ملف ZIP الاختياري المعروفة هي infected. تعامل مع العيّنة كملف غير آمن.
+02 Choose optional actions	۲   اقدامات اختیاری را انتخاب کنید	٢   حدّد الإجراءات الاختيارية
+Block this application in both directions	بستن ارتباط ورودی و خروجی برنامه	حظر اتصالات التطبيق في الاتجاهين
+min	دقیقه	دقيقة
+Terminate the verified process after the snapshot	این برنامه را پس از بررسی هویتش ببند	إنهاء العملية المتحقّق منها بعد حفظ الأدلة
+Also terminate verified descendants listed at review	توقف فرزندان تأییدشدهٔ فهرست هم انجام شود	إنهاء العمليات التابعة المتحقّق منها في القائمة أيضًا
+Stopping a process is irreversible. Unsaved work may be lost. Critical system processes are protected.	اگر برنامه را ببندید، ممکن است تغییرات ذخیره‌نشده از دست بروند.	لا يمكن التراجع عن إنهاء العملية. قد تفقد العمل غير المحفوظ. عمليات النظام الحرجة محمية.
+Checking the live process and collecting module information…	در حال بررسی پردازش زنده و ماژول‌ها…	فحص العملية الجارية وجمع بيانات الوحدات…
+WARNING · svchost can host several Windows services. This can interrupt essential services.	هشدار · svchost ممکن است چند سرویس ویندوز را اجرا کند. سرویس‌های ضروری ممکن است قطع شوند.	تحذير · قد يشغّل svchost عدة خدمات لويندوز. قد تتوقف خدمات أساسية.
+I confirm these actions on this computer.	پیامد این کارها را می‌دانم و تأیید می‌کنم.	أؤكد تنفيذ هذه الإجراءات على هذا الجهاز.
+Cancelled. No changes applied.	لغو شد. تغییری اعمال نشد.	أُلغي الإجراء دون تغييرات.
+Saving evidence…	در حال ذخیرهٔ شواهد…	حفظ الأدلة…
+Review actions…	بررسی کارها پیش از اجرا…	مراجعة الإجراءات…
+Previous profile defaults are saved locally.	تنظیمات پیشین پروفایل‌ها روی دستگاه ذخیره می‌شوند.	تُحفظ الإعدادات السابقة للملفات محليًا.
+Extend 15 min	تمدید ۱۵ دقیقه	تمديد ١٥ دقيقة
+Exit isolation	پایان جداسازی	إنهاء العزل
+Lock Down changes outbound defaults. Quarantine changes both directions.	محدودسازی روی پیش‌فرض خروجی و قرنطینه روی هر دو جهت اثر می‌گذارد.	يغيّر التقييد الإعداد الصادر الافتراضي ويغيّر الحجر الاتجاهين.
+Lock Down…	محدود کردن اینترنت…	تقييد…
+Quarantine…	قطع ارتباط شبکه…	حجر…
+Remote sessions may disconnect. Existing explicit allow rules can still pass traffic. Keep local console access.	ممکن است دسترسی راه دور قطع شود. قواعد مجاز صریح همچنان می‌توانند ترافیک را عبور دهند. دسترسی مستقیم به رایانه داشته باشید.	قد تنقطع الجلسات البعيدة. قد تسمح قواعد السماح الصريحة بالمرور. احتفظ بوصول محلي للجهاز.
+Safeguards	راه‌های حفظ دسترسی	ضمانات الأمان
+Process containment	مهار پردازش	احتواء العملية
+Lock Down	محدود کردن ارتباط‌های خروجی	التقييد
+Host quarantine	قطع ارتباط رایانه با شبکه	حجر الجهاز
+Domain refresh	به‌روزرسانی دامنه	تحديث النطاق
+Revert automatically after	بازگشت خودکار پس از	عودة تلقائية بعد
+min Refresh blocked domains every	دقیقه، به‌روزرسانی دامنه‌ها هر	دقيقة، تحديث النطاقات كل
+Domain refresh uses system DNS and unexpired answers. Turning it off keeps current addresses. Timers apply to new sessions.	تازه‌سازی از DNS سیستم و پاسخ‌های معتبر استفاده می‌کند. با خاموش کردن، نشانی‌های فعلی می‌مانند. زمان‌ها برای جلسات جدید است.	يستخدم التحديث DNS النظام والإجابات السارية. إيقافه يبقي العناوين الحالية. تنطبق المؤقتات على الجلسات الجديدة.
+Management access / Both modes	دسترسی مدیریتی در هر دو حالت	الوصول الإداري في الوضعين
+One IP or subnet, port and protocol per line. Example 192.0.2.0/24 3389 TCP	هر سطر یک IP یا زیرشبکه، درگاه و پروتکل مانند ‎192.0.2.0/24 3389 TCP‎	في كل سطر عنوان أو شبكة فرعية ومنفذ وبروتوكول مثل ‎192.0.2.0/24 3389 TCP‎
+Management rules allow the local port inbound and the remote port outbound. Quarantine adds only these exceptions.	درگاه محلی برای ورودی و درگاه مقصد برای خروجی مجاز می‌شود. قرنطینه فقط این استثناها را اضافه می‌کند.	يُسمح بالمنفذ المحلي للوارد والبعيد للصادر. يضيف الحجر هذه الاستثناءات فقط.
+Additional Lock Down exceptions	استثناهای دیگر محدودسازی	استثناءات التقييد الإضافية
+System DNS resolvers	سرورهای DNS سیستم	خوادم DNS للنظام
+Configured NETRA export endpoints	مقصدهای خروجی تنظیم‌شدهٔ NETRA	وجهات تصدير NETRA المضبوطة
+Extra DNS servers · one IP per line	سرورهای دیگر DNS · هر سطر یک IP	خوادم DNS إضافية · عنوان لكل سطر
+Update servers · IP, port and protocol	سرورهای به‌روزرسانی · IP، درگاه و پروتکل	خوادم التحديث · العنوان والمنفذ والبروتوكول
+Save settings	ذخیرهٔ تنظیمات	حفظ الإعدادات
+Preferences saved. Active exceptions remain unchanged.	تنظیمات ذخیره شد. استثناهای فعال تغییر نکردند.	حُفظت التفضيلات وبقيت الاستثناءات النشطة كما هي.
+Preparing exceptions…	آماده‌سازی استثناها…	إعداد الاستثناءات…
+This may disconnect remote sessions. Make sure you can restore access locally.	ممکن است دسترسی شما به این رایانه از راه دور قطع شود.	قد ينقطع الاتصال عن بُعد. تأكد من إمكانية استعادة الوصول محليًا.
+I have local access and understand the risk of losing connectivity.	به رایانه دسترسی مستقیم دارم و احتمال قطع ارتباط را می‌پذیرم.	لديّ وصول محلي وأفهم احتمال انقطاع الاتصال.
+abuse.ch / Auth-Key	کلید دسترسی abuse.ch	مفتاح abuse.ch
+Get key ↗	دریافت کلید ↗	احصل على مفتاح ↗
+Terms ↗	شرایط ↗	الشروط ↗
+Personal, non-commercial use under fair-use limits. The key is protected by Windows DPAPI. Clear the field and save to remove it.	برای استفادهٔ شخصی و غیرتجاری طبق مصرف منصفانه. ویندوز با DPAPI از کلید محافظت می‌کند. برای حذف، کادر را خالی و ذخیره کنید.	للاستخدام الشخصي غير التجاري ضمن حدود الاستخدام العادل. يحمي ويندوز المفتاح عبر DPAPI. امسح الحقل واحفظ لحذفه.
+Indicator sources	منابع شناسایی تهدید	مصادر مؤشرات التهديد
+Refresh every	تازه‌سازی هر	تحديث كل
+hours	ساعت	ساعات
+Import file	ورود فایل	استيراد ملف
+Update now	به‌روزرسانی اکنون	تحديث الآن
+Clear	پاک کردن	مسح
+Add indicator	افزودن نشانه	إضافة مؤشر
+Local / Paste an IP, IP:port, CIDR, domain or URL. CSV columns are type, value, port, tag, listed date and expiry. Import and clear take effect immediately.	محلی · IP، ‏IP:port، ‏CIDR، دامنه یا URL وارد کنید. ستون‌های CSV نوع، مقدار، درگاه، برچسب، تاریخ ثبت و انقضا هستند. ورود و حذف فوری است.	محلي · أدخل IP أو IP:port أو CIDR أو نطاقًا أو رابطًا. أعمدة CSV هي النوع والقيمة والمنفذ والوسم وتاريخ الإدراج والانتهاء. يسري الاستيراد والمسح فورًا.
+Check domain age with RDAP	بررسی سن دامنه با RDAP	فحص عمر النطاق عبر RDAP
+Domain names are sent to RDAP servers. NETRA checks rare or flagged destinations, skips popular domains when Tranco is enabled and caches results for 30 days.	نام دامنه به سرورهای RDAP فرستاده می‌شود. فقط مقصدهای کم‌تکرار یا علامت‌دار بررسی و نتایج ۳۰ روز نگهداری می‌شوند. با فعال بودن Tranco دامنه‌های پرکاربرد کنار گذاشته می‌شوند.	تُرسل أسماء النطاقات إلى خوادم RDAP. تُفحص الوجهات النادرة أو المعلّمة وتُحفظ النتائج ٣٠ يومًا. تُستثنى النطاقات الشائعة عند تفعيل Tranco.
+Edit download endpoints	ویرایش نشانی دریافت	تعديل روابط التنزيل
+HTTPS only. Keep the {key} placeholder on official export URLs. Never type a key here.	فقط HTTPS. عبارت {key} را در نشانی رسمی حفظ کنید. اینجا کلید وارد نکنید.	استخدم HTTPS فقط. أبقِ {key} في الروابط الرسمية. لا تدخل المفتاح هنا.
+Restore default URLs	بازیابی نشانی‌ها	استعادة الروابط
+Save feeds	ذخیرهٔ منابع	حفظ المصادر
+Saved. Enabled sources are checked within a minute.	ذخیره شد. منابع فعال تا یک دقیقه بررسی می‌شوند.	تم الحفظ. تُفحص المصادر المفعّلة خلال دقيقة.
+Refresh status	تازه‌سازی وضعیت	تحديث الحالة
+Update now saves these settings first.	به‌روزرسانی فوری ابتدا تنظیمات را ذخیره می‌کند.	التحديث الفوري يحفظ الإعدادات أولًا.
+Could not read the indicator cache.	خواندن حافظهٔ نشانه‌ها ممکن نبود.	تعذّرت قراءة المؤشرات المحفوظة.
+Check the Auth-Key format.	قالب کلید دسترسی را بررسی کنید.	تحقق من صيغة مفتاح الوصول.
+Choose 1 to 24 hours.	از ۱ تا ۲۴ ساعت انتخاب کنید.	اختر من ساعة إلى ٢٤ ساعة.
+Could not complete the action. Check the file format and settings.	انجام نشد. قالب فایل و تنظیمات را بررسی کنید.	تعذّر التنفيذ. راجع صيغة الملف والإعدادات.
+Packet analysis	تحلیل بسته‌ها	تحليل الحزم
+Enable packet analysis	تحلیل بسته‌های شبکه را فعال کن	تفعيل تحليل الحزم
+Capture source	منبع ضبط	مصدر الالتقاط
+Checking capture support…	بررسی امکان ضبط…	فحص دعم الالتقاط…
+Install Npcap ↗	نصب Npcap ↗	تثبيت Npcap ↗
+Check again	بررسی دوباره	إعادة الفحص
+Npcap is installed separately under its own licence. For personal use, check installation limits and select administrator-only access. Review OEM terms for organisational use.	نصب و مجوز Npcap جداست. برای استفادهٔ شخصی محدودیت نصب را بخوانید و دسترسی را به مدیر محدود کنید. برای سازمان شرایط OEM را بررسی کنید.	يُثبّت Npcap منفصلًا بترخيصه الخاص. للاستخدام الشخصي راجع حدود التثبيت واقصر الوصول على المسؤول. للمؤسسات راجع شروط OEM.
+Capture health	وضعیت دریافت بسته‌ها	صحة الالتقاط
+Fingerprints seen	شناسه‌های ارتباطی ثبت‌شده	البصمات المرصودة
+Metadata	اطلاعات بسته‌ها	البيانات الوصفية
+TLS fingerprints	اثر انگشت‌های TLS	بصمات TLS
+Protocol and port	پروتکل و درگاه	البروتوكول والمنفذ
+512 bytes limits exposure but can truncate modern ClientHello messages. Choose 4096 for longer TLS or QUIC handshakes. TLS 1.3 hides certificates. Only visible SNI can be shown.	۵۱۲ بایت دادهٔ کمتری می‌خواند و ممکن است آغاز ارتباط ناقص بماند. برای TLS یا QUIC طولانی‌تر ۴۰۹۶ را انتخاب کنید. TLS 1.3 گواهی را پنهان می‌کند. فقط SNI آشکار نمایش داده می‌شود.	يحدّ ٥١٢ بايت من البيانات وقد يقتطع بداية الاتصال. اختر ٤٠٩٦ لمصافحات TLS أو QUIC الأطول. يخفي TLS 1.3 الشهادة ويُعرض SNI الظاهر فقط.
+Bytes per packet	بایت برای هر بسته	بايت لكل حزمة
+First packets per direction	بسته‌های نخست در هر جهت	أولى الحزم لكل اتجاه
+Keep short PCAP evidence for High and Critical alerts	برای هشدارهای مهم و بحرانی نمونهٔ کوتاه ترافیک را ذخیره کن	حفظ مقطع PCAP قصير للتنبيهات العالية والحرجة
+Optional packet samples may include sensitive content. Matching flows are written locally as PCAPNG. Turn this off for metadata-only storage. Previously saved files follow the retention period.	نمونه‌ها ممکن است اطلاعات حساس داشته باشند. ارتباط‌های مرتبط به‌صورت PCAPNG محلی ذخیره می‌شوند. برای نگهداری فقط فراداده این گزینه را خاموش کنید. فایل‌های قبلی تا پایان دوره می‌مانند.	قد تحوي العيّنات معلومات حساسة. تُحفظ الاتصالات المطابقة محليًا بصيغة PCAPNG. عطّل الخيار للاكتفاء بالبيانات الوصفية. تبقى الملفات السابقة حتى انتهاء مدة الاحتفاظ.
+Limits, thresholds and local lists	محدودیت‌ها و تنظیمات پیشرفته	القيود والحدود والقوائم المحلية
+Apply changes	اعمال تغییرات	تطبيق التغييرات
+Changes apply immediately to this PC. No driver is bundled.	تغییرها بلافاصله اعمال می‌شوند. درایور جداگانه نصب می‌شود.	تسري التغييرات فورًا على الجهاز. يُثبّت برنامج التشغيل منفصلًا.
+Packet settings saved.	تنظیمات بسته‌ها ذخیره شد.	حُفظت إعدادات الحزم.
+A complete clear handshake is needed. Check packet size and capture health.	شروع کامل و آشکار ارتباط لازم است. اندازهٔ بسته و سلامت ضبط را بررسی کنید.	يلزم بدء اتصال واضح وكامل. راجع حجم الحزمة وصحة الالتقاط.
+Could not read fingerprint history.	تاریخچهٔ اثر انگشت در دسترس نیست.	تعذّرت قراءة سجل البصمات.
+TLS details	مشخصات ارتباط رمزگذاری‌شده	تفاصيل TLS
+Leaf certificate	گواهی مقصد	شهادة الوجهة
+No certificate was visible. TLS 1.3 encrypts this part of the handshake. A short packet limit can also hide the certificate.	گواهی دیده نشد. این بخش در TLS 1.3 رمزگذاری شده است. محدودیت اندازهٔ بسته هم می‌تواند علت باشد.	لم تظهر الشهادة. يشفّر TLS 1.3 هذا الجزء. قد يخفيها أيضًا صغر حدّ الحزمة.
+Confirm containment	تأیید مهار	تأكيد الاحتواء
+Save evidence and terminate	ذخیرهٔ شواهد و توقف	حفظ الأدلة والإنهاء
+Apply reviewed actions	اجرای اقدامات بررسی‌شده	تنفيذ الإجراءات المراجعة
+Confirm the listed actions first.	اول اقدامات فهرست را تأیید کنید.	أكّد الإجراءات المدرجة أولًا.
+No isolation session	سیستم در انزوا نیست	الجهاز غير معزول
+Isolation unavailable · Check the running instance or health log	انزوا در دسترس نیست · برنامه و گزارش سلامت را بررسی کنید	العزل غير متاح · تحقق من التطبيق وسجل الصحة
+No additional allow rules.	قاعدهٔ مجاز دیگری وجود ندارد.	لا توجد قواعد سماح إضافية.
+Extend isolation by 15 minutes?	انزوا ۱۵ دقیقه تمدید شود؟	هل تريد تمديد العزل ١٥ دقيقة؟
+Restore previous defaults and remove NETRA exceptions now?	پیش‌فرض‌ها بازیابی و استثناهای NETRA حذف شوند؟	هل تريد استعادة الإعدادات السابقة وإزالة استثناءات NETRA؟
+Confirm response	تأیید واکنش	تأكيد الاستجابة
+Internal history is hidden by the private range filter in Settings.	نمایش ارتباط‌های داخلی در تنظیمات خاموش است.	سجل الشبكة الداخلية مخفي بسبب مرشح العناوين الخاصة في الإعدادات.
+Verified evidence · protected from suppression	شواهد تأییدشده · قابل مخفی کردن نیست	أدلة مؤكدة · محمية من الكتم
+Open source record ↗	مشاهدهٔ رکورد منبع ↗	فتح سجل المصدر ↗
+Why this was flagged	دلیل این هشدار چیست؟	سبب التمييز
+Remove this exception?	این استثنا حذف شود؟	هل تريد إزالة الاستثناء؟
+Expire now	انقضای فوری	إنهاء الآن
+Delete	حذف	حذف
+Recent changes	تغییرات اخیر	التغييرات الأخيرة
+Export HTML	خروجی HTML	تصدير HTML
+Manage suppressions	مدیریت استثناها	إدارة الاستثناءات
+Reading weekly totals…	خواندن آمار هفته…	قراءة حصيلة الأسبوع…
+No alerts in this window.	هشداری در این بازه نیست.	لا تنبيهات في هذه الفترة.
+High false-positive rate. Review the threshold.	هشدار اشتباه زیاد است. آستانه را بازبینی کنید.	نسبة الإنذارات الخاطئة مرتفعة. راجع الحد.
+Repeated pairs	ارتباط‌های تکراری	الأزواج المتكررة
+Check the full image and target first. Each action mutes only this rule for this pair. Confirmed and tier 3 cases are excluded.	ابتدا فایل و مقصد را بررسی کنید. فقط همین قاعده برای این جفت بی‌صدا می‌شود. موارد تأییدشده و سطح ۳ مستثنا هستند.	افحص الملف والوجهة أولًا. يُكتم هذا القانون فقط لهذا الزوج. تُستثنى الحالات المؤكدة والمستوى ٣.
+No repeated pairs eligible for suppression.	ارتباط تکراری قابل استثنا وجود ندارد.	لا توجد أزواج متكررة قابلة للكتم.
+Could not load weekly totals.	آمار هفته خوانده نشد.	تعذّرت قراءة حصيلة الأسبوع.
+Report saved.	گزارش ذخیره شد.	حُفظ التقرير.
+Trusted	مورداعتماد	موثوق
+How learning protects the baseline	یادگیری چگونه از الگوی عادی محافظت می‌کند	كيف يحمي التعلّم خط الأساس
+Review unavailable	بازبینی در دسترس نیست	المراجعة غير متاحة
+Recalculate to see the new estimate.	برای برآورد جدید دوباره محاسبه کنید.	أعد الحساب لرؤية التقدير الجديد.
+Review separately in Firewall rules	بررسی جداگانه در قواعد فایروال	راجع بشكل منفصل في قواعد الجدار الناري
+Replaying observations…	بازپخش مشاهدات…	إعادة تشغيل المشاهدات…
+Importing or revoking changes the active profile immediately. Imported decisions never operate the firewall.	ورود یا لغو تصمیم‌ها بلافاصله پروفایل فعال را تغییر می‌دهد. تصمیم‌های واردشده روی فایروال اعمال نمی‌شوند.	يغيّر الاستيراد أو الإلغاء الملف النشط فورًا. القرارات المستوردة لا تغيّر الجدار الناري.
+Review the risk before applying.	پیش از اجرا خطر را بررسی کنید.	راجع الخطر قبل التنفيذ.
+All applications	همهٔ برنامه‌ها	كل التطبيقات
+All destinations	همهٔ مقصدها	كل الوجهات
+— All destinations —	— همهٔ مقصدها —	— كل الوجهات —
+— All applications —	— همهٔ برنامه‌ها —	— كل التطبيقات —
+VirusTotal destination detection threshold reached	گزارش مقصد در VirusTotal به آستانه رسید	بلغت نتائج الوجهة حد التنبيه في VirusTotal
+VirusTotal file hash detection threshold reached	گزارش هش فایل در VirusTotal به آستانه رسید	بلغت نتائج بصمة الملف حد التنبيه في VirusTotal
+No mapped destinations. Check the time range and optional geolocation in Settings.	مقصد دارای موقعیت پیدا نشد. بازهٔ زمانی و مکان‌یابی اختیاری را در تنظیمات بررسی کنید.	لا توجد وجهات محددة الموقع. راجع الفترة وتحديد الموقع الاختياري في الإعدادات.
+No connections match these filters.	ارتباط منطبق پیدا نشد.	لا توجد اتصالات مطابقة.
+Contain suspicious activity on this PC / Actions require review and are logged locally.	مهار فعالیت مشکوک در این سیستم · اقدامات با تأیید شما انجام و محلی ثبت می‌شوند.	احتواء النشاط المشبوه على الجهاز · تحتاج الإجراءات لمراجعتك وتُسجّل محليًا.
+Match locally on this PC. Downloads retrieve whole lists and never send observed IPs or domains.	تطبیق روی همین رایانه است. فهرست کامل دریافت می‌شود. آی‌پی و دامنه‌های دیده‌شده هنگام دریافت فهرست ارسال نمی‌شوند.	المطابقة محلية. تُنزّل القوائم كاملة دون إرسال العناوين أو النطاقات المرصودة.
+Optional local analysis / ETW keeps working when the packet module is off.	تحلیل محلی اختیاری · پایش ETW پس از خاموش کردن تحلیل بسته ادامه می‌یابد.	تحليل محلي اختياري · يستمر ETW عند إيقاف تحليل الحزم.
+Recent application fingerprints on this PC / first observation in local time	اثر انگشت‌های اخیر برنامه‌ها · زمان محلی اولین مشاهده	بصمات التطبيقات الأخيرة · أول رصد بالتوقيت المحلي
+Expire a rule immediately or delete it. Verified evidence stays visible. Changes are recorded locally.	می‌توانید قاعده را منقضی یا حذف کنید. شواهد تأییدشده همچنان دیده و تغییرها محلی ثبت می‌شوند.	يمكنك إنهاء قاعدة فورًا أو حذفها. تبقى الأدلة المؤكدة ظاهرة وتُسجّل التغييرات محليًا.
+Last 7 days / Unique alerts per rule and process, excluding learning. FP counts alerts marked as normal.	۷ روز اخیر · هشدارهای یکتای هر قاعده و پردازش خارج از یادگیری. FP تعداد موارد علامت‌خورده به‌عنوان عادی است.	آخر ٧ أيام · تنبيهات فريدة لكل قاعدة وعملية عدا التعلّم. FP عدد التنبيهات المصنفة عادية.
+No traffic in this range	در این بازه ترافیکی ثبت نشده است	لا توجد حركة مسجلة في هذه الفترة
+No results	بدون نتیجه	لا نتائج
+Could not complete the action. Check the local files and try again.	انجام نشد. فایل‌های محلی را بررسی و دوباره تلاش کنید.	تعذّر التنفيذ. راجع الملفات المحلية وحاول مجددًا.
+Top 20,000 by bytes	۲۰ هزار مورد اول بر اساس حجم	أعلى ٢٠ ألفًا حسب الحجم
+Check the displayed numbers and comma-separated lists.	اعداد و فهرست‌های جداشده با ویرگول انگلیسی را بررسی کنید.	تحقق من الأعداد والقوائم المفصولة بفاصلة إنجليزية.
+Each rule contributes its strongest recent weight. Independent evidence families determine the tier.	هر قاعده فقط بیشترین وزن اخیرش را می‌دهد. گروه‌های مستقل شواهد سطح اطمینان را تعیین می‌کنند.	تساهم كل قاعدة بأقوى وزن حديث. تحدد مجموعات الأدلة المستقلة المستوى.
+Can be abused · dual-use exceptions apply only to the selected pair.	امکان سوءاستفاده وجود دارد · استثنای ابزار دوکاربردی فقط برای این جفت است.	قد يُساء استخدامه · تنطبق الاستثناءات مزدوجة الاستخدام على الزوج المحدد فقط.
+Collector service	سرویس جمع‌آوری	خدمة الجمع
+Block traffic	مسدود کردن ارتباط	حظر الاتصال
+Review block	بررسی پیش از مسدود کردن	مراجعة أثر الحظر
+Target	هدف	الهدف
+Duration	مدت مسدودی	مدة الحظر
+Reason	دلیل	السبب
+Manual block	مسدودسازی دستی	حظر يدوي
+Enter a reason.	دلیل مسدودسازی را بنویسید.	أدخل سبب الحظر.
+No eligible target or recent public address.	هدف مناسب یا IP عمومی تازه پیدا نشد.	لا يوجد هدف مناسب أو عنوان عام حديث.
+Choosing a domain looks up its public addresses using system DNS. Confirming authorises future address changes. Shared IPs may affect unrelated services.	برای دامنه از DNS سیستم استفاده می‌شود. پس از تأیید، نشانی‌ها به‌روز می‌شوند. IP مشترک می‌تواند سرویس‌های دیگر را هم قطع کند.	يُستخدم DNS النظام للبحث عن عناوين النطاق. يسمح التأكيد بتحديثها لاحقًا. قد تتوقف خدمات أخرى تشترك في العنوان.
+Collector health	وضعیت پایش	صحة الجمع
+ETW active	ثبت رویدادهای ویندوز فعال است	رصد ETW نشط
+ETW inactive	ثبت رویدادهای ویندوز متوقف است	رصد ETW متوقف
+Heartbeat disabled	بررسی سلامت غیرفعال است	فحص الصحة متوقف
+Scoped blocks are disabled in detector settings.	مسدودسازی هدفمند در تنظیمات تشخیص خاموش است.	الحظر المحدد معطّل في إعدادات الكشف.
+Simple mode	حالت ساده	الوضع المبسّط
+Advanced mode	حالت پیشرفته	الوضع المتقدّم
+Hide Iran IPs	پنهان کردن IP ایران	إخفاء عناوين إيران
+Hide destinations with Iranian IP addresses	ارتباط با IPهای ایران را در گزارش‌ها و هشدارها نشان نده	إخفاء الوجهات ذات عناوين IP الإيرانية
+Cloudflare stays visible. The country of an IP does not prove it is safe. Clear this option to see the full history.	نشانی‌های Cloudflare همچنان نمایش داده می‌شوند. ایرانی بودن یک IP تضمین نمی‌کند که امن باشد. برای دیدن همهٔ سوابق، این گزینه را خاموش کنید.	تبقى عناوين Cloudflare ظاهرة. بلد العنوان لا يضمن سلامته. ألغ الخيار لعرض السجل الكامل.
+Start with a short explanation and a next step. Switch to advanced mode for technical evidence and controls.	در حالت ساده، دلیل هشدار و قدم بعدی را می‌بینید. برای دیدن جزئیات فنی و تنظیمات بیشتر، این گزینه را خاموش کنید.	يعرض الوضع المبسّط السبب والخطوة التالية. ألغ الخيار لعرض التفاصيل التقنية وأدوات التحكّم.
+Copy text	کپی متن	نسخ النص
+Copy cell	کپی این خانه	نسخ الخلية
+Packet CPU limit (%)	حد مصرف پردازنده برای تحلیل بسته‌ها (درصد)	حدّ استهلاك المعالج لتحليل الحزم (%)
+Copy summary	کپی خلاصه	نسخ الملخّص
+Copy full explanation	کپی توضیحات کامل	نسخ الشرح الكامل
+Technical details	جزئیات فنی	التفاصيل التقنية
+What should I check?	چه چیزی را بررسی کنم؟	ماذا أراجع؟
+What happened?	چه اتفاقی افتاد؟	ماذا حدث؟
+Why this matters	چرا مهم است؟	ما أهميته؟
+References	منابع	المراجع
+What you can verify	اطلاعات قابل بررسی	معلومات للتحقّق
+Check first	اول این موارد را بررسی کنید	تحقّق أولًا
+Copy link	کپی پیوند	نسخ الرابط
+Copy report	کپی گزارش	نسخ التقرير
+Process CPU limit (%)	سقف مصرف پردازنده	حدّ استخدام المعالج
+No match	نشانه‌ای پیدا نشد	لا توجد مطابقة
+No rules matched. This does not establish that the connection is safe.	در این ارتباط نشانهٔ غیرعادی پیدا نشد. اگر برنامه یا مقصد برایتان ناآشناست، سوابق آن را هم ببینید.	لم نجد إشارة غير معتادة. راجع السجل إن كانت الوجهة غير مألوفة.
+No recent lookup results	هنوز نتیجهٔ تازه‌ای برای این مقصد نداریم.	لا توجد نتائج حديثة
+Baby domain	دامنهٔ تازه‌ثبت‌شده	نطاق جديد
+Heavy upload	ارسال حجم زیاد داده	رفع كبير
+Regular bursts	ارسال یا دریافت منظم	نشاط متكرّر
+Temp folder	اجرا از پوشهٔ موقت	من مجلد مؤقت
+First observed	اولین ارتباط ثبت‌شده	أول اتصال مسجّل
+DROP match	IP در فهرست Spamhaus	العنوان في قائمة Spamhaus
+Executable path contains a Temp folder. Check the installer or publisher.	برنامه از یک پوشهٔ موقت اجرا شده است. اگر در حال نصب نرم‌افزار نبودید، نام ناشر و محل فایل را بررسی کنید.	يعمل البرنامج من مجلد مؤقت. راجع المثبّت أو الناشر.
+No earlier activity for this app and IP in retained, visible history before the selected range.	پیش از این بازه، در سوابق قابل مشاهده ارتباط دیگری بین این برنامه و این IP پیدا نشد.	لم نرَ اتصالًا أقدم بين التطبيق والعنوان في السجل الظاهر.
+Copy explanation	کپی توضیح	نسخ الشرح
+Copy lesson	کپی این درس	نسخ الدرس
+Select a node for the recorded path and signer. Hover for the command line.	برای دیدن مسیر و امضای فایل، برنامه را انتخاب کنید. اگر نشانگر را روی آن نگه دارید دستور اجرا را هم می‌بینید.	اختر تطبيقاً لرؤية المسار والتوقيع ومرّر المؤشر لعرض أمر التشغيل.
+No matching process instances.	برنامه‌ای با این مشخصات پیدا نشد.	لا توجد عمليات مطابقة.
+Find destination	جست‌وجوی مقصد	ابحث عن الوجهة
+Search this device’s history for an IP or domain	یک IP یا دامنه را در سوابق این رایانه جست‌وجو کنید	ابحث عن عنوان IP أو نطاق في سجل هذا الجهاز
+Review	نیاز به بررسی	للمراجعة

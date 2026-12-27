@@ -1,0 +1,86 @@
+Alerts	Alerts	هشدارها	التنبيهات
+Overview	At a glance	در یک نگاه	نظرة عامة
+Applications	My apps	برنامه‌ها	برامجي
+Destinations	Sites & servers	سایت‌ها و سرورها	المواقع والخوادم
+Connections	Connections	ارتباط‌ها	الاتصالات
+Reports	Reports	گزارش‌ها	التقارير
+Response	Take action	اقدام برای محافظت	اتخاذ إجراء
+Firewall rules	Blocked access	موارد مسدودشده	المحظورات
+● Health	● Status	● وضعیت پایش	● حالة الرصد
+Needs review	Check these first	اول این‌ها را ببینید	ابدأ بهذه
+Connection review	What connected?	چه برنامه‌ای به کجا وصل شد؟	مَن اتصل وأين؟
+Priority	Priority	اولویت بررسی	أولوية المراجعة
+Signal	What stood out	دلیل بررسی	لماذا تراجعها؟
+More columns	Show details	ستون‌های بیشتر	مزيد من التفاصيل
+Baby domains	Newly registered	دامنه‌های تازه	نطاقات جديدة
+Regular	Repeating	ارتباط‌های تکراری	اتصالات متكررة
+Owner	Network provider	شرکت ارائه‌دهنده	مزوّد الشبكة
+Path	File location	محل فایل	مكان الملف
+WHY THIS CONNECTION	Why check this?	چرا بررسی کنم؟	لماذا أراجع هذا؟
+ACTIVITY	What happened	چه اتفاقی افتاد؟	ماذا حدث؟
+RECENT CHECKS	What others reported	نتیجهٔ استعلام‌ها	نتائج الفحص
+Total	Data used	مصرف کل	الاستهلاك
+General	General	تنظیمات اصلی	الخيارات الأساسية
+Storage	History	تاریخچه	السجل
+Export	Send reports	ارسال گزارش	إرسال التقارير
+Threat feeds	Threat lists	فهرست‌های امنیتی	قوائم التهديدات
+Packets	Packet details	جزئیات ترافیک	تفاصيل البيانات
+Capture	Monitoring	چه چیزهایی را ببینم؟	ما الذي أتابعه؟
+Review queue	Check first	نیاز به بررسی	راجع أولًا
+Learning findings	While learning	در دورهٔ یادگیری	خلال التعلّم
+Observations	Activity	سایر رویدادها	أنشطة أخرى
+All review items	All items	همهٔ موارد	كل النتائج
+High	High	زیاد	مرتفع
+Medium	Medium	متوسط	متوسط
+Critical	Urgent	فوری	عاجل
+Low	Low	کم	منخفض
+Info	Info	برای اطلاع	للعلم
+Building your baseline	Learning what is normal	در حال یادگیری رفتار معمول سیستم	نتعلّم النشاط المعتاد
+NETRA is recording which programs connect to each destination. Notifications stay quiet until learning ends.	Use your apps as usual. While NETRA learns, you can still review its findings below.	مثل همیشه با رایانه کار کنید. تا پایان یادگیری، برنامه اعلان نمی‌فرستد. برای دیدن موارد ثبت‌شده، دکمهٔ پایین را بزنید.	استخدم تطبيقاتك كالمعتاد. يمكنك مراجعة النتائج أدناه خلال فترة التعلّم.
+Observed	Seen	ثبت‌شده	مسجّل
+T3 · Evidence	Strong evidence	شواهد قوی	أدلة قوية
+T2 · Suspicious	Suspicious	مشکوک	مريب
+T1 · Unusual	Unusual	غیرعادی	غير معتاد
+T0 · Observed	Seen	ثبت‌شده	مسجّل
+Digest	Daily summary	خلاصهٔ امروز	ملخّص اليوم
+Trust review	Review familiar activity	بررسی رفتار عادی	مراجعة النشاط المعتاد
+Export CSV	Save table	ذخیرهٔ جدول	حفظ الجدول
+Severity	Urgency	فوریت	الأولوية
+Detector	Reason	دلیل هشدار	السبب
+Process	App	برنامه	البرنامج
+Evidence	Evidence	قدرت شواهد	قوة الأدلة
+Title	What happened	چه اتفاقی افتاد؟	ماذا حدث؟
+Destination	Connected to	مقصد ارتباط	وجهة الاتصال
+Open learning findings →	See activity so far	مشاهدهٔ موارد ثبت‌شده	عرض النشاط المسجّل
+Acknowledge	Mark as seen	خواندم	تمت القراءة
+Verify facts	Why this alert?	چرا هشدار گرفتم؟	لماذا ظهر التنبيه؟
+Confirm	Confirm threat	تأیید تهدید	تأكيد التهديد
+Mark as normal…	Mark as expected…	عادی است…	نشاط متوقع…
+Timeline	When it happened	زمان رویدادها	تسلسل الأحداث
+Process details	About this app	دربارهٔ برنامه	عن البرنامج
+Contain…	Limit this app…	محدود کردن برنامه…	تقييد البرنامج…
+Block…	Block access…	قطع دسترسی…	حظر الاتصال…
+Inferences · weights	What mattered most	مهم‌ترین نشانه‌ها	أهم المؤشرات
+Process tree	Which app started it?	برنامهٔ آغازگر	من شغّل البرنامج؟
+Graph	Connections diagram	نمودار ارتباط‌ها	رسم الاتصالات
+Investigate	Investigate	بررسی بیشتر	تفاصيل النشاط
+Search by process, domain, IP, hash or score…	Find an app, website or IP…	نام برنامه، سایت یا IP را بنویسید…	ابحث عن برنامج أو موقع أو IP…
+Syntax	Search tips	راهنمای جست‌وجو	مساعدة البحث
+Collector service	Background monitoring	پایش پس‌زمینه	الرصد في الخلفية
+VirusTotal API key	Your VirusTotal key	کلید VirusTotal	مفتاح VirusTotal
+AbuseIPDB API key	Your AbuseIPDB key	کلید AbuseIPDB	مفتاح AbuseIPDB
+IP-DB API key	Your IP-DB key	کلید IP-DB	مفتاح IP-DB
+Baby domain window	Mark as new for	تا چند روز تازه است؟	كم يوماً يعدّ جديداً؟
+Allow online lookups	Allow online checks	بررسی اینترنتی مجاز است	السماح بالفحص عبر الإنترنت
+Reputation and history	Check a site's history	سابقهٔ مقصد را بررسی کنید	فحص سجل الوجهة
+Detectors	Alert rules	چه وقت هشدار بگیرم؟	متى أتلقى تنبيهاً؟
+Evidence charts	Show chart	نمایش نمودار	عرض الرسم
+Trust	Trust	مورد اعتماد	موثوق
+New	New	تازه	جديد
+Updated	New evidence	شواهد تازه	أدلة جديدة
+Confirmed	Confirmed threat	تهدید تأییدشده	تهديد مؤكد
+Acknowledged	Seen	خوانده‌شده	مقروء
+FalsePositive	Expected	عادی	طبيعي
+Server	Connected to	سرور مقصد	الخادم
+Score	Priority score	امتیاز بررسی	درجة الأولوية
+Monitoring	Looking for unusual activity	بررسی رفتار غیرعادی	رصد النشاط غير المعتاد

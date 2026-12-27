@@ -1,0 +1,21 @@
+* text=auto
+*.cs text eol=crlf
+*.xaml text eol=crlf
+*.sln text eol=crlf
+*.csproj text eol=crlf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.png binary
+*.ico binary
+*.ttf binary
+*.cidr text eol=lf
+*.tsv text eol=lf
+*.ps1 text eol=crlf
+*.iss text eol=crlf
+*.py text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+# Keep signed catalog bytes and the upstream suffix list intact on Windows.
+src/NetWatch/trust/* -text
+src/NetWatch/Resources/public_suffix_list.dat -text
