@@ -12,7 +12,7 @@
 
 Windows x64 · .NET 10 · GPL-3.0-only
 
-**[تنزيل NETRA 2.1.1](https://github.com/mojtaba13133/NETRA/releases/tag/v2.1.1)** · [SHA-256](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.1/SHA256SUMS.txt) · [Changelog](CHANGELOG.md)
+**[تنزيل NETRA 2.1.2](https://github.com/mojtaba13133/NETRA/releases/tag/v2.1.2)** · [SHA-256](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/SHA256SUMS.txt) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -52,15 +52,15 @@ Windows x64 · .NET 10 · GPL-3.0-only
 
 ## اختيار النسخة
 
-> يحمل الإصدار 2.1.1 شهادة موقّعة ذاتيًا من المشروع. قد يعرض ويندوز تحذيرًا من ناشر غير معروف. [تحقّق من التوقيع وبصمات الملفات](docs/release.md#verify-the-download) قبل التشغيل.
+> يحمل الإصدار 2.1.2 شهادة موقّعة ذاتيًا من المشروع. قد يعرض ويندوز تحذيرًا من ناشر غير معروف. [تحقّق من التوقيع وبصمات الملفات](docs/release.md#verify-the-download) قبل التشغيل.
 
 اختر المثبّت للرصد المستمر أو النسخة المحمولة للمراجعة المؤقتة. تتضمن النسختان التنفيذيتان بيئة تشغيل .NET.
 
 | النسخة | الاستخدام | طريقة التشغيل |
 | --- | --- | --- |
-| [المثبّت](docs/service.md) | المراقبة المستمرة | شغّل [NETRA-2.1.1-Setup-x64.exe](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.1/NETRA-2.1.1-Setup-x64.exe) واترك خيار فتح التطبيق محدداً لإكمال الإعداد. |
-| المحمولة | مراجعة مؤقتة على جهاز موثوق | فكّ ضغط [NETRA-2.1.1-Portable-x64.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.1/NETRA-2.1.1-Portable-x64.zip) بالكامل ثم شغّل `NETRA.exe`. لا تُثبّت خدمة جديدة عند الإعداد الأول لهذه النسخة. |
-| الشيفرة المصدرية | المراجعة وإعادة البناء | فكّ ضغط [NETRA-2.1.1-Source.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.1/NETRA-2.1.1-Source.zip) واتبع [دليل البناء](docs/release.md). |
+| [المثبّت](docs/service.md) | المراقبة المستمرة | شغّل [NETRA-2.1.2-Setup-x64.exe](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/NETRA-2.1.2-Setup-x64.exe) واترك خيار فتح التطبيق محدداً لإكمال الإعداد. |
+| المحمولة | مراجعة مؤقتة على جهاز موثوق | فكّ ضغط [NETRA-2.1.2-Portable-x64.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/NETRA-2.1.2-Portable-x64.zip) بالكامل ثم شغّل `NETRA.exe`. لا تُثبّت خدمة جديدة عند الإعداد الأول لهذه النسخة. |
+| الشيفرة المصدرية | المراجعة وإعادة البناء | فكّ ضغط [NETRA-2.1.2-Source.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/NETRA-2.1.2-Source.zip) واتبع [دليل البناء](docs/release.md). |
 
 قارن بصمة SHA-256 بمحتوى ملف `SHA256SUMS.txt` من مصدر تثق به. يتطلب الرصد المباشر صلاحيات المسؤول. استخدم التطبيق على الأجهزة المصرح لك بمراقبتها فقط.
 

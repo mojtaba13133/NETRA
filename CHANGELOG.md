@@ -6,6 +6,7 @@
 - Scope alert correlation and acknowledgement to the observed host. Evaluate DNS address rotation for each program and hostname. Repeated short DNS retries alone no longer trigger the low-volume tunnel heuristic.
 - Show weak reputation, certificate and shared-service hints as context. Require independent evidence for tier 2. An exact installed NETRA build can identify its own periodic reputation lookups. Verified indicators retain priority.
 - Retain the original alert journal, user decisions and display preferences. Existing historical alerts may show their earlier rating until a new event updates them.
+- Update Microsoft.Data.Sqlite, TraceEvent and ServiceController. Refresh all three NuGet lock files and the Windows CI and test dependencies.
 
 ## 2.1.1 · English-first setup and signed packages
 

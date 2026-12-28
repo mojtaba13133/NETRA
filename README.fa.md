@@ -12,7 +12,7 @@
 
 Windows x64 · .NET 10 · GPL-3.0-only
 
-**[دانلود NETRA 2.1.1](https://github.com/mojtaba13133/NETRA/releases/tag/v2.1.1)** · [SHA-256](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.1/SHA256SUMS.txt) · [Changelog](CHANGELOG.md)
+**[دانلود NETRA 2.1.2](https://github.com/mojtaba13133/NETRA/releases/tag/v2.1.2)** · [SHA-256](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/SHA256SUMS.txt) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -52,15 +52,15 @@ NETRA سابقهٔ مقصدهای این رایانه را در اختیارتا
 
 ## کدام نسخه را بگیرم؟
 
-> نسخهٔ ۲.۱.۱ با گواهی خودامضای پروژه امضا شده است. ویندوز ممکن است ناشر را ناشناس نشان دهد. پیش از اجرا [امضا و هش فایل‌ها را بررسی کنید](docs/release.md#verify-the-download).
+> نسخهٔ ۲.۱.۲ با گواهی خودامضای پروژه امضا شده است. ویندوز ممکن است ناشر را ناشناس نشان دهد. پیش از اجرا [امضا و هش فایل‌ها را بررسی کنید](docs/release.md#verify-the-download).
 
 برای پایش دائمی نسخهٔ نصبی و برای بررسی موردی نسخهٔ پرتابل را بگیرید. هر دو نسخهٔ اجرایی محیط اجرای دات‌نت را همراه دارند.
 
 | نسخه | مناسب برای | روش اجرا |
 | --- | --- | --- |
-| [نصبی](docs/service.md) | پایش مداوم، حتی پس از بستن برنامه | فایل [NETRA-2.1.1-Setup-x64.exe](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.1/NETRA-2.1.1-Setup-x64.exe) را اجرا کنید. در پایان گزینهٔ باز کردن NETRA را روشن بگذارید. |
-| پرتابل | بررسی موردی روی رایانهٔ مورد اعتماد | تمام فایل‌های [NETRA-2.1.1-Portable-x64.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.1/NETRA-2.1.1-Portable-x64.zip) را در یک پوشه استخراج کنید و `NETRA.exe` را باز کنید. در راه‌اندازی این نسخه سرویس جدیدی نصب نمی‌شود. |
-| کد منبع | بررسی کد و ساخت دوباره | فایل [NETRA-2.1.1-Source.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.1/NETRA-2.1.1-Source.zip) را استخراج کنید و [راهنمای ساخت](docs/release.md) را بخوانید. |
+| [نصبی](docs/service.md) | پایش مداوم، حتی پس از بستن برنامه | فایل [NETRA-2.1.2-Setup-x64.exe](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/NETRA-2.1.2-Setup-x64.exe) را اجرا کنید. در پایان گزینهٔ باز کردن NETRA را روشن بگذارید. |
+| پرتابل | بررسی موردی روی رایانهٔ مورد اعتماد | تمام فایل‌های [NETRA-2.1.2-Portable-x64.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/NETRA-2.1.2-Portable-x64.zip) را در یک پوشه استخراج کنید و `NETRA.exe` را باز کنید. در راه‌اندازی این نسخه سرویس جدیدی نصب نمی‌شود. |
+| کد منبع | بررسی کد و ساخت دوباره | فایل [NETRA-2.1.2-Source.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/NETRA-2.1.2-Source.zip) را استخراج کنید و [راهنمای ساخت](docs/release.md) را بخوانید. |
 
 قبل از اجرا مقدار SHA-256 فایل را با `SHA256SUMS.txt` دریافتی از منبع معتبر مقایسه کنید. برای پایش زنده دسترسی مدیر ویندوز لازم است. فقط روی دستگاهی این کار را انجام دهید که اجازهٔ پایش آن را دارید.
 
