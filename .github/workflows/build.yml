@@ -45,7 +45,7 @@ jobs:
           $release = ([xml](Get-Content 'src/NetWatch/NetWatch.csproj' -Raw)).Project.PropertyGroup.Version
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$release") { throw 'Tag differs from desktop version' }
           ./tools/Publish-NETRA.ps1 -VerifySetup
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         with:
           name: NETRA-Windows-x64
