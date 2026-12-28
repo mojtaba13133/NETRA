@@ -1,12 +1,14 @@
-# Validation record for NETRA 2.1.1
+# Validation record for NETRA 2.1.2
 
 | Test | Scope |
 | --- | --- |
-| Release tests | 211 assertions and parameterized cases reported by the .NET test runner, including credential migration, restart, deliberate removal, unreadable data and conflicting edits. |
+| Release tests | 221 passing cases reported by the .NET test runner, including first-contact history, DNS scope, independent corroboration, credential migration, restart, deliberate removal, unreadable data and conflicting edits. |
 | Desktop smoke test | 159 checks in the WPF harness including destination search, the introduction in all three languages, the seven palettes, theme cancellation and persistence, real Persian glyph rendering, links, app icons and all 31 lessons per language. |
 | Installer rehearsal | The isolated installer script installs twice, compares installed bytes with the payload, runs replay and removes the test copy. |
-| Offline replay | 482 benign inputs yielded no medium-or-higher groups. The mixed corpus of 1,301 inputs yielded eight groups, two medium and six high or critical. These fixtures do not estimate real-world accuracy. |
+| Offline replay | The acceptance run checks for zero medium or higher groups on 482 benign inputs and checks detector coverage on 1,301 mixed inputs. These fixtures do not estimate real-world accuracy. |
 | Dependency check | The configured NuGet source reported no known vulnerabilities in the scanned direct or transitive packages at review time. This result can change. |
+
+On an isolated copy of a Windows collector database, the updated provider passed SQLite integrity checks before and after the rehearsal. The test read the saved alerts, verified their export schema and IDs, exercised five investigation views, changed column widths, navigated from the country map to results, cancelled running queries and rendered the Persian map. A separate live Npcap test verified adapter input and metadata parsing with packet storage disabled. No captured data is included in the repository or release.
 
 A previous read-only query run against a retained local archive returned 501 search records in 1,584 ms, 501 timeline rows in 15 ms, seven tree roots in 1,048 ms, 85 graph groups in 248 ms and 323 map groups in 1,291 ms. These are query timings for one machine and time range. No saved connection details are included.
 
