@@ -80,7 +80,8 @@ internal sealed class TunnelDetector(BehaviourPolicy policy) : BehaviourDetector
             if(entropy>=o.Entropy || encoded>=o.EncodedFraction)flags.Add("entropy / encoding");
             if(total>=o.Volume || baseline>0 && total>=baseline*o.BaselineMultiple)flags.Add("query volume");
             if(flags.Count>=2 && types>=o.TypeFraction)flags.Add("supporting record types");
-            if(flags.Count==0)continue;
+            // Retries of one ordinary name can easily exceed a tiny historical median.
+            if(flags.Count==0 || flags is ["query volume"] && unique<=1 && total<o.Volume)continue;
             int? rank=P.O.UsePopularityList?P.Ranking?.Rank(host):null;
             if(rank<=10000 && !P.Restricted(host) && flags.Count<o.PopularMinimum)continue;
             int baseWeight=flags.Count switch{1=>o.OneWeight,2=>o.TwoWeight,3=>o.ThreeWeight,_=>o.FourWeight};
@@ -199,7 +200,10 @@ internal sealed class FluxDetector(BehaviourPolicy policy) : BehaviourDetector(p
     {
         var o=P.O.Flux;
         if(!o.Enabled || P.Disabled("dns_flux"))yield break;
-        foreach(var domain in events.Where(d=>d.TimeMs>=now-Hour && !DnsStats.Failed(d)).GroupBy(d=>d.RegisteredDomain!))
+        // A zone can contain thousands of unrelated services. Count address rotation
+        // for the same requesting image and DNS name, not across the entire zone.
+        foreach(var domain in events.Where(d=>d.TimeMs>=now-Hour && !DnsStats.Failed(d) && d.Process!=null)
+            .GroupBy(d=>(Image:d.Process!.ImageKey,Host:d.QName.TrimEnd('.').ToLowerInvariant())))
         {
             var last=domain.MaxBy(d=>d.TimeMs)!;
             if(last.TimeMs<since)continue;
@@ -211,15 +215,19 @@ internal sealed class FluxDetector(BehaviourPolicy policy) : BehaviourDetector(p
             int countries=recent.Select(x=>x.info.Country).Where(x=>!string.IsNullOrEmpty(x)).Distinct().Count();
             if(recent.Length<o.Addresses || Math.Max(networks,countries)<o.Networks)continue;
             long created=0;
-            bool corroborated=related.Any(s=>s.Destination==domain.Key && s.Weight>=o.CorroborationWeight && s.Process.ImageKey==last.Process!.ImageKey);
+            bool corroborated=related.Any(s=>s.Detector!="dns_flux" && s.Weight>=o.CorroborationWeight &&
+                s.Process.ImageKey==domain.Key.Image && string.Equals(s.ObservedDomain??s.Destination,domain.Key.Host,StringComparison.OrdinalIgnoreCase));
             if(P.Store!=null)
             {
                 using var c=P.Store.Open();
-                created=c.Number("SELECT max(value)*1000 FROM observations WHERE provider='RDAP' AND subject IN ($p0,$p1)",domain.Key,last.QName);
+                created=c.Number("SELECT max(value)*1000 FROM observations WHERE provider='RDAP' AND subject IN ($p0,$p1)",last.RegisteredDomain,domain.Key.Host);
                 corroborated|=c.Number("""
-                    SELECT EXISTS(SELECT 1 FROM alerts WHERE dest_key=$p0 AND process_image=$p1 AND tier>=2
-                        AND learning=0 AND updated_ms BETWEEN $p2 AND $p3 AND status IN ('New','Updated'))
-                    """,domain.Key,last.Process!.Path,now-Hour,now)>0;
+                    SELECT EXISTS(SELECT 1 FROM alerts WHERE dest_domain=$p0 COLLATE NOCASE AND process_image=$p1 AND tier>=2
+                        AND learning=0 AND updated_ms BETWEEN $p2 AND $p3 AND status IN ('New','Updated')
+                        AND json_extract(process_json,'$.ImageKey')=$p4
+                        AND EXISTS(SELECT 1 FROM json_each(alerts.evidence_json) e WHERE e.key<>'dns_flux'
+                            AND json_extract(e.value,'$.weight')>=$p5))
+                    """,domain.Key.Host,last.Process!.Path,now-Hour,now,domain.Key.Image,o.CorroborationWeight)>0;
             }
             bool young=created>0 && created<=now && now-created<o.YoungDays*DayMs;
             bool cdn=recent.Any(x=>x.info.Asn is int asn && o.CdnAsns.Contains(asn));
@@ -231,7 +239,7 @@ internal sealed class FluxDetector(BehaviourPolicy policy) : BehaviourDetector(p
                 addresses=addresses.OrderBy(x=>x.first).Take(200).Select(x=>new{x.ip,x.first,x.last,
                     owner=x.info.Owner,asn=x.info.Asn,country=x.info.Country}).ToArray()};
             yield return Emit(ForDns(last),now,"dns_flux",Math.Max(1,weight),
-                $"{domain.Key} · {recent.Length} addresses in {o.Minutes} min across {networks} networks and {countries} countries",ev,true);
+                $"{domain.Key.Host} · {recent.Length} addresses in {o.Minutes} min across {networks} networks and {countries} countries",ev,true);
         }
     }
 }

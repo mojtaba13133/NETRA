@@ -155,13 +155,15 @@ internal sealed class FirstSeenDetector(Func<DetectorSettings> settings) : IStre
             yield return Emit("unsigned_first",o.Weight("unsigned_first"),"First network activity by unsigned image",new(){["path"]=p.Path});
         if(!facts.NewPair || o.FrequentApps.Contains(ProcessRules.Stem(p.Path),StringComparer.OrdinalIgnoreCase))yield break;
         List<string> factors=["first_seen"];
-        if(p.Signature=="Unsigned")factors.Add("unsigned");
-        if(ProcessRules.Writable(p.Path))factors.Add("writable");
+        // Do not reward the same fact twice when the process rules already emit it.
+        bool Separate(string id)=>o.ProcessRules && !o.DisabledRules.Contains(id,StringComparer.OrdinalIgnoreCase);
+        if(p.Signature=="Unsigned" && !Separate("R-UNSIGNED"))factors.Add("unsigned");
+        if(ProcessRules.Writable(p.Path) && !Separate("R-PATH"))factors.Add("writable");
         if(string.IsNullOrEmpty(f.Domain))factors.Add("bare_ip");
         if(facts.NewHost)factors.Add("first_host");
         if(facts.NewCountry)factors.Add("country");
         if(Regex.IsMatch(f.Owner??"","hosting|vps|cloud",RegexOptions.IgnoreCase))factors.Add("hosting");
-        if(ProcessRules.NewFile(f,o))factors.Add("new_image");
+        if(ProcessRules.NewFile(f,o) && !(facts.FirstImage && Separate("R-NEWFILE")))factors.Add("new_image");
         yield return Emit(Id,factors.Sum(o.Weight),"New application and destination pair",new(){
             ["factors"]=JsonSerializer.SerializeToNode(factors),["destination"]=f.Destination});
     }

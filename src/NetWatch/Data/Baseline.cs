@@ -33,7 +33,11 @@ public sealed partial class Database
             using var r = q.ExecuteReader();
             if (r.Read()) f = f with { Country = f.Country ?? r.GetString(0), Owner = f.Owner ?? r.GetString(1) };
         }
-        bool first = c.Number("SELECT EXISTS(SELECT 1 FROM seen_pairs WHERE image_key=$p0 AND needs_review=0)", p.ImageKey) == 0;
+        // Quarantine prevents a pair from earning trust, not from having a history.
+        // Keep its effective age at zero for rarity rules, but emit novelty only once.
+        long age = c.Number("SELECT CASE WHEN needs_review=1 THEN -1 ELSE days_seen END FROM seen_pairs WHERE image_key=$p0 AND dest_key=$p1", p.ImageKey, f.Destination);
+        bool newPair = age == 0;
+        bool first = newPair && c.Number("SELECT EXISTS(SELECT 1 FROM seen_pairs WHERE image_key=$p0)", p.ImageKey) == 0;
         bool country = !string.IsNullOrEmpty(f.Country) && c.Exec("INSERT OR IGNORE INTO seen_countries VALUES($p0)", f.Country) > 0;
         bool changed = false, lost = false;
         if (p.Sha256 != null)
@@ -47,9 +51,8 @@ public sealed partial class Database
                 }
             c.Exec("INSERT OR REPLACE INTO seen_files VALUES($p0,$p1,$p2,$p3)", p.Path, p.Sha256, p.Thumbprint, p.Signature);
         }
-        long days = c.Number("SELECT CASE WHEN needs_review=1 THEN 0 ELSE days_seen END FROM seen_pairs WHERE image_key=$p0 AND dest_key=$p1", p.ImageKey, f.Destination);
-        bool host = days == 0 && c.Number("SELECT COUNT(*) FROM seen_host_dest WHERE dest_key=$p0", f.Destination) == 0;
-        if (days == 0 && c.Number("SELECT EXISTS(SELECT 1 FROM seen_pairs WHERE image_key=$p0 AND dest_key=$p1)",p.ImageKey,f.Destination)==0)
+        bool host = newPair && c.Number("SELECT COUNT(*) FROM seen_host_dest WHERE dest_key=$p0", f.Destination) == 0;
+        if (newPair)
             c.Exec("""
                 INSERT INTO seen_host_dest VALUES($p0,$p1,1) ON CONFLICT(dest_key)
                   DO UPDATE SET procs_count=procs_count+1,first_seen_ms=min(first_seen_ms,excluded.first_seen_ms)
@@ -61,7 +64,7 @@ public sealed partial class Database
              last_seen_ms=max(last_seen_ms,excluded.last_seen_ms),process_json=excluded.process_json,
              ip=excluded.ip,port=excluded.port,country=excluded.country,owner=excluded.owner
             """, p.ImageKey, f.Destination, f.TimeMs, JsonSerializer.Serialize(p), f.RemoteIp, f.Port, f.Country, f.Owner);
-        return f with { Facts = new(days == 0, first, host, country, changed, lost, (int)days) };
+        return f with { Facts = new(newPair, first, host, country, changed, lost, (int)Math.Max(0,age)) };
     }
 
     internal void ResetBaseline()

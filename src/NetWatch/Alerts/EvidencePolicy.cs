@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.IO;
+using System.Security.Cryptography;
 using System.Text.Json.Nodes;
 using NetWatch.Detect;
 using NetWatch.Data;
@@ -17,19 +19,79 @@ internal static class EvidencePolicy
             DateTimeOffset.TryParse(s.Evidence["date"]?.ToString(),out _)
     };
 
+    // Both the service and the desktop can run from different installation paths.
+    // A name, publisher string or parent PID alone must never establish identity.
+    internal static readonly string InstalledPath=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"NETRA","NETRA.exe");
+    private static readonly Lazy<string?> MonitorHash=new(()=>
+    {
+        if(Environment.ProcessPath is not {} path || !Path.GetFileName(path).Equals("NETRA.exe",StringComparison.OrdinalIgnoreCase))return null;
+        try
+        {
+            // .NET's native apphost does not contain the managed application.
+            using var local=File.OpenRead(typeof(EvidencePolicy).Assembly.Location);
+            using var installed=File.OpenRead(Path.ChangeExtension(InstalledPath,".dll"));
+            if(!SHA256.HashData(local).SequenceEqual(SHA256.HashData(installed)))return null;
+            using var file=File.OpenRead(path);
+            return Convert.ToHexString(SHA256.HashData(file));
+        }
+        catch(IOException){return null;}
+        catch(UnauthorizedAccessException){return null;}
+    });
+
+    internal static bool IsMonitorLookup(Signal signal,string? monitorHash=null) =>
+        signal.Detector=="beacon" && signal.Port==443 &&
+        signal.ObservedDomain is "www.virustotal.com" or "ipwho.is" &&
+        signal.Process.Path.Equals(InstalledPath,StringComparison.OrdinalIgnoreCase) &&
+        signal.Process.Sha256 is {Length:64} hash &&
+        hash.Equals(monitorHash??MonitorHash.Value,StringComparison.OrdinalIgnoreCase);
+
+    // Older versions emitted "first_seen" again on every pending review. Keep
+    // the original journal, but don't carry stale novelty into a fresh decision.
+    internal static bool RepeatedFirstContact(long firstObservation,long signalTime)=>
+        firstObservation>0 && signalTime-firstObservation>60000;
+
+    // These observations remain in the evidence and score. None independently
+    // confirms a second mechanism. Missing DNS is different from a mismatch.
+    private static bool ContextOnly(string detector,JsonNode item)=>detector switch
+    {
+        "vt_destination" => item["malicious"]?.GetValue<int>() is 0 or 1,
+        "abused_service" or "tls_recent" => true,
+        "tls_sni" => string.IsNullOrWhiteSpace(item["expected"]?.ToString()),
+        "dns_tunnel" => item["suspicion_score"]?.GetValue<int>()==1,
+        "beacon" => item["monitor_lookup"]?.GetValue<bool>()==true,
+        _ => false
+    };
+
     internal static (int Tier,string[] Families) Grade(JsonObject factors,int score,DetectorSettings options)
     {
-        var items=factors.Where(k=>(k.Value?["weight"]?.GetValue<int>()??0)>0).Select(k=>k.Value!).ToArray();
-        var families=items.Select(x=>x["family"]?.ToString()??"behaviour").Distinct().Order().ToArray();
-        int tier=items.Any(x=>x["verified"]?.GetValue<bool>()==true)?3:
-            families.Length>=2?2:score>=options.SeverityThresholds[0]?1:0;
-        return (tier,families);
+        HashSet<string> families=[];
+        HashSet<string> independent=[];
+        // A class-C script host already receives the rarity bonus for zero
+        // prior days. A new pair with an otherwise familiar destination is
+        // the same observation, unless there is additional process evidence.
+        bool repeatedRarity=factors["R-LOLBIN-C"]?["prior_days"]?.GetValue<int>()==0 &&
+            factors["first_seen"]?["factors"] is JsonArray {Count:1} flags && flags[0]?.ToString()=="first_seen" &&
+            !factors.Any(k=>k.Key!="R-LOLBIN-C" && k.Value?["family"]?.ToString()=="process_context" &&
+                k.Value?["weight"]?.GetValue<int>()>0);
+        bool verified=false;
+        foreach(var (detector,item) in factors)
+        {
+            if(item==null || (item["weight"]?.GetValue<int>()??0)<=0)continue;
+            item.AsObject().Remove("context_only");
+            var family=item["family"]?.ToString()??"behaviour";
+            families.Add(family);
+            if(item["verified"]?.GetValue<bool>()==true)verified=true;
+            else if(ContextOnly(detector,item) || detector=="first_seen" && repeatedRarity)item["context_only"]=true;
+            else independent.Add(family);
+        }
+        int tier=verified?3:independent.Count>=2?2:score>=options.SeverityThresholds[0]?1:0;
+        return (tier,families.Order().ToArray());
     }
     internal static string Verdict(int tier,bool learning)=>learning?"Observed during learning — not evaluated.":tier switch
     {
         3=>"Confirmed indicator. Verify the evidence and its context.",
         2=>"Suspicious activity across independent detector families.",
-        1=>"Unusual activity in one detector family.",
+        1=>"Unusual activity without independent corroboration.",
         _=>"Observed activity with limited evidence."
     };
 

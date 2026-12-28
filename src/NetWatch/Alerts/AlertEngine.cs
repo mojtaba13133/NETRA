@@ -117,21 +117,27 @@ internal sealed partial class AlertEngine(Database db, Func<DetectorSettings> op
         int calibrated=verified ? signal.Weight : o.Calibration.GetValueOrDefault(signal.Detector,signal.Weight);
         int weight=signal.Ioc ? 100 : Math.Clamp((int)Math.Round(calibrated*trust.Factor*
             (verified?1:Math.Clamp(o.Sensitivity,25,200)/100d)),0,100);
+        string? hostname=signal.ObservedDomain??(signal.Destination==signal.Ip?null:signal.Destination);
+        // The baseline tracks registered domains. An alert and its acknowledgement
+        // must not spill over to a different tenant or service in the same zone.
         long id=c.Number("""
             SELECT id FROM alerts WHERE subject_key=$p0 AND status IN ('New','Updated') AND learning=$p2
+              AND coalesce(dest_domain,'')=$p3 COLLATE NOCASE
               AND updated_ms >= $p1 ORDER BY updated_ms DESC LIMIT 1
-            """,signal.Subject,Math.Max(learning?state.Start:0,now-o.WindowHours*3600000L),learning);
+            """,signal.Subject,Math.Max(learning?state.Start:0,now-o.WindowHours*3600000L),learning,hostname??"");
         if(!verified && id==0 && c.Number("""
             SELECT EXISTS(SELECT 1 FROM alerts a JOIN alert_signals s ON a.id=s.alert_id
              WHERE a.subject_key=$p0 AND a.status IN ('Acknowledged','Confirmed') AND s.detector=$p1
-             AND s.time_ms>$p2 AND s.weight>=$p3)
-            """,signal.Subject,signal.Detector,now-o.CooldownMinutes*60000L,weight)>0){tx.Commit();return null;}
+             AND s.time_ms>$p2 AND s.weight>=$p3 AND coalesce(a.dest_domain,'')=$p4 COLLATE NOCASE)
+            """,signal.Subject,signal.Detector,now-o.CooldownMinutes*60000L,weight,hostname??"")>0){tx.Commit();return null;}
         if (id!=0 && c.Number("""
             SELECT count(*) FROM alert_signals WHERE alert_id=$p0 AND detector=$p1 AND time_ms>$p2
               AND weight >= $p3 AND (weight=0)=($p3=0) AND ($p4=0 OR json_extract(evidence_json,'$.verified')=1)
             """,id,signal.Detector,now-o.CooldownMinutes*60000L,weight,verified)>0){tx.Commit();return null;}
         var evidence=(JsonObject)signal.Evidence.DeepClone();
-        string? hostname=signal.ObservedDomain??(signal.Destination==signal.Ip?null:signal.Destination);
+        evidence.Remove("context_only");
+        evidence.Remove("monitor_lookup");
+        if(EvidencePolicy.IsMonitorLookup(signal))evidence["monitor_lookup"]=true;
         if(hostname!=null)evidence["observed_domain"]=hostname;
         evidence["weight"]=weight;
         evidence["learning"]=learning;
@@ -162,15 +168,19 @@ internal sealed partial class AlertEngine(Database db, Func<DetectorSettings> op
         var combined=new JsonObject();
         string? title=null;
         using(var q=c.Query("""
-            SELECT detector,weight,reasons_json,evidence_json,title FROM alert_signals
+            SELECT detector,weight,reasons_json,evidence_json,title,time_ms,
+                CASE WHEN detector='first_seen' THEN
+                    (SELECT first_seen_ms FROM seen_pairs WHERE image_key=$p2 AND dest_key=$p3 AND needs_review=1)
+                END FROM alert_signals
             WHERE alert_id=$p0 AND time_ms >= $p1 ORDER BY weight DESC,time_ms DESC,id DESC
-            """,id,now-o.WindowHours*3600000L))
+            """,id,now-o.WindowHours*3600000L,signal.Process.ImageKey,signal.Destination))
         using(var r=q.ExecuteReader())
         {
             while(r.Read())
             {
                 string key=r.GetString(0);
                 if(combined.ContainsKey(key)) continue;
+                if(signal.Detector!="first_seen" && !r.IsDBNull(6) && EvidencePolicy.RepeatedFirstContact(r.GetInt64(6),r.GetInt64(5)))continue;
                 weights.Add(r.GetInt32(1));
                 reasons.AddRange(JsonSerializer.Deserialize<string[]>(r.GetString(2))!);
                 combined[key]=JsonNode.Parse(r.GetString(3));

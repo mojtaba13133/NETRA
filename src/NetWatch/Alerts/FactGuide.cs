@@ -34,6 +34,24 @@ internal static class FactGuide
         Field("bytes_sent","Sent (bytes)","ارسال (بایت)","الإرسال (بايت)");
         Field("bytes_recv","Received (bytes)","دریافت (بایت)","الاستلام (بايت)");
         Field("malicious","Detections","گزارش مخرب","تقارير ضارة");
+        Field("total","Engines","تعداد موتورهای بررسی","عدد محركات الفحص");
+        Field("observed_domain","Observed host","نام مقصد ثبت‌شده","اسم الوجهة المرصودة");
+        if(node["context_only"]?.GetValue<bool>()==true)
+            parts.Add(Loc.Pick("Context only. Does not count as independent evidence.",
+                "این مورد فقط به فهم شرایط کمک می‌کند و مدرک مستقلی برای مشکوک دانستن ارتباط نیست.",
+                "للتوضيح فقط. لا تُعدّ هذه الملاحظة دليلاً مستقلاً على الاشتباه."));
+        if(node["monitor_lookup"]?.GetValue<bool>()==true)
+            parts.Add(Loc.Pick("The file matches this NETRA build. Repeated lookups can explain the timing.",
+                "فایل با همین نسخهٔ NETRA یکسان است. استعلام‌های خودکار برنامه می‌توانند علت تکرار اتصال باشند.",
+                "يطابق الملف نسخة NETRA هذه. قد تفسّر الاستعلامات التلقائية تكرار الاتصال."));
+        if(id=="tls_sni" && string.IsNullOrWhiteSpace(node["expected"]?.ToString()))
+            parts.Add(Loc.Pick("No DNS answer was recorded for comparison.",
+                "پاسخ DNS برای مقایسه ثبت نشده است. از این مورد نمی‌توان اختلاف نام سرور را نتیجه گرفت.",
+                "لم يُسجَّل رد DNS للمقارنة، لذلك لا يمكن إثبات اختلاف اسم الخادم."));
+        if(id=="vt_destination" && node["malicious"]?.GetValue<int>()==1)
+            parts.Add(Loc.Pick("One engine flagged this destination. Check the hostname and other evidence before blocking.",
+                "فقط یک موتور این مقصد را مشکوک دانسته است. پیش از مسدود کردن، نام دقیق مقصد و شواهد دیگر را بررسی کنید.",
+                "أبلغ محرك واحد عن هذه الوجهة. راجع اسم المضيف والأدلة الأخرى قبل الحظر."));
         Field("source","Source","منبع","المصدر");
         Field("date","Listed","تاریخ گزارش","التاريخ");
         Field("indicator","Match","مورد تطبیق","التطابق");
