@@ -14,6 +14,8 @@
   <DockPanel DockPanel.Dock="Bottom" Margin="26,14,26,20">
    <Button x:Name="ContinueButton" DockPanel.Dock="Right" Content="Continue  →" Style="{StaticResource Primary}" Click="Next" IsEnabled="False"/>
    <Button x:Name="Back" DockPanel.Dock="Right" Content="Back" Click="Previous" Margin="0,0,8,0" IsEnabled="False"/>
+   <Button x:Name="SaveServices" DockPanel.Dock="Right" Margin="0,0,8,0" Visibility="Collapsed"
+           Click="SaveServices_Click"/>
    <Button Content="Skip review" HorizontalAlignment="Left" Click="Skip" x:Name="SkipButton"/>
   </DockPanel>
   <Grid Margin="24,0">

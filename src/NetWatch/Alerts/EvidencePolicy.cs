@@ -188,6 +188,7 @@ internal sealed partial class AlertEngine
         if(!skip)foreach(var d in decisions)
         {
             TrustService.Save(c,d,now,"wizard");
+            if (d.Entry == VendorServices.Switch) continue;
             c.Exec("UPDATE review_items SET status=$p0 WHERE subject_key=$p1",d.Decision,d.Image+"|"+d.Destination);
         }
         if(state.Pending)c.Exec("UPDATE learning_state SET status='ramp',ramp_until=$p0 WHERE id=1",now+options().RampHours*3600000L);

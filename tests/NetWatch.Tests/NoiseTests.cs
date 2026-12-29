@@ -160,8 +160,10 @@ public sealed partial class EngineTests
         Assert.Equal("None",Check(f with{Domain=null}));
         Assert.Equal("None",Check(f with{Port=8080}));
         Assert.Equal("None",Check(f with{Process=f.Process with{CreatedMs=now-3000}}));
-        Assert.Equal("None",Check(f with{Process=f.Process with{Signer="Not Microsoft Windows"}}));
-        Assert.Equal("None",Check(f with{Process=f.Process with{Signature="Unknown"}}));
+        Assert.Equal("Skip",Check(f with{Process=f.Process with{Signer="Not Microsoft Windows"}}));
+        Assert.Equal("Skip",Check(f with{Process=f.Process with{Signature="Unknown"}}));
+        var unknown = f with {Process=f.Process with{Signature="Unknown"}};
+        Assert.Equal(1d,engine.Trust.Evaluate(c,Signal.From(unknown,"beacon",80,"Timing",new())).Factor);
         Assert.Equal("None",Check(f with{RemoteIp="192.0.2.222"}));
         Assert.Equal("None",Check(f with{TimeMs=now+3600000}));
         Assert.Equal("None",Check(f with{Domain=f.Domain+".invalid"}));

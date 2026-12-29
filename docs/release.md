@@ -23,7 +23,7 @@ pwsh -NoProfile -File tools/Publish-NETRA.ps1 -VerifySetup
 
 The script restores the locked dependency graph, runs tests, publishes the self-contained runtime to a fresh directory, copies documentation and license metadata, compiles Setup, then creates the portable and source archives. The optional `-PackageSource` accepts a local NuGet mirror. A trusted local Inno Setup 6 compiler can be selected with `-Compiler`. The default path downloads a checksum-pinned NuGet compiler package, verifies its NuGet signature and extracts it in the build workspace. The compiler stays out of the app packages. The [Persian translation](https://github.com/jrsoftware/issrc/blob/2e0e2d7abff09c81de67daf4c2dcba10c5ff32ab/Files/Languages/Unofficial/Farsi.isl) by Peyman Mohammadi is pinned independently. Setup is built with [Inno Setup](https://jrsoftware.org/isinfo.php).
 
-The outputs under `artifacts/NETRA-2.1.2` are the installer, portable ZIP, corresponding source ZIP and `SHA256SUMS.txt`. A separate staging directory is retained for diagnosis. The release script accepts a clean source extraction without a Git checkout. Run it from a clean workspace and inspect the source ZIP before publication.
+The outputs under `artifacts/NETRA-2.1.3` are the installer, portable ZIP, corresponding source ZIP and `SHA256SUMS.txt`. A separate staging directory is retained for diagnosis. The release script accepts a clean source extraction without a Git checkout. Run it from a clean workspace and inspect the source ZIP before publication.
 
 With `-VerifySetup`, the same Inno script also produces an isolated test installer. It installs twice under a new staging directory, compares the payload, replays benign and mixed events, then runs the uninstaller. This build omits machine registration, shortcuts, automatic GUI launch and privileged service operations. It never uses the production installation path. Do not publish the package-check executable.
 
@@ -52,7 +52,7 @@ Download the installer, portable ZIP, corresponding source ZIP, `SHA256SUMS.txt`
 
 The project signed the Windows launcher, the NETRA application library and the installer using a **self-signed certificate**. Microsoft Windows may report an unknown publisher. The timestamp authenticates the time of signing. It does not certify the identity of the project. Do not install the project certificate as a trusted root or turn off security protections.
 
-For versions 2.1.0 through 2.1.2, the SHA-256 fingerprint of the project certificate is
+For versions 2.1.0 through 2.1.3, the SHA-256 fingerprint of the project certificate is
 
 ```text
 4E9325B87AAA3D4315A355FFC3244411002617FFD1FA79FD27E8DA087E029513

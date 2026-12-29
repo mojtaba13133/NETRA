@@ -74,7 +74,7 @@ internal sealed class PopularityService(Database db)
             var token=timeout.Token;
             var old=Metadata();
             using var request=new HttpRequestMessage(HttpMethod.Get,Url);
-            request.Headers.UserAgent.ParseAdd("NETRA/2.1.2");
+            request.Headers.UserAgent.ParseAdd("NETRA/2.1.3");
             if(old?.Limit==limit && DateTimeOffset.TryParse(old.Modified,out var stamp))
                 request.Headers.IfModifiedSince=stamp;
             using var response=await (transport??Client).SendAsync(request,HttpCompletionOption.ResponseHeadersRead,token).ConfigureAwait(false);

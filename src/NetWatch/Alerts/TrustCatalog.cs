@@ -95,39 +95,48 @@ internal record Catalog(int Version,CatalogEntry[] Entries)
     }
 
     // A tenant or a child of a dual-use host must never inherit a rank discount.
-    internal bool Restricted(string domain)=>Entries.Any(e=>e.Tenancy is "multi_tenant" or "dual_use" &&
+    internal bool Restricted(string domain)=>VendorServices.Find(domain)?.Tenancy=="multi_tenant" || Entries.Any(e=>e.Tenancy is "multi_tenant" or "dual_use" &&
         e.Match.Domains.Concat(e.Match.Suffixes).Any(x=>domain.Equals(x,StringComparison.OrdinalIgnoreCase) ||
             domain.EndsWith("."+x,StringComparison.OrdinalIgnoreCase) || x.EndsWith("."+domain,StringComparison.OrdinalIgnoreCase)));
 
-    internal bool SharedHost(string host)=>Entries.Any(e=>e.Tenancy=="multi_tenant" &&
+    internal bool SharedHost(string host)=>VendorServices.Find(host)?.Tenancy=="multi_tenant" || Entries.Any(e=>e.Tenancy=="multi_tenant" &&
         e.Match.Domains.Concat(e.Match.Suffixes).Any(x=>host.Equals(x,StringComparison.OrdinalIgnoreCase) ||
             host.EndsWith("."+x,StringComparison.OrdinalIgnoreCase)));
 
-    internal bool IsShared(string? domain)=>domain!=null && Entries.Any(e=>e.Tenancy=="multi_tenant" &&
-        (e.Match.Domains.Contains(domain,StringComparer.OrdinalIgnoreCase) || e.Match.Suffixes.Any(x=>domain.EndsWith("."+x,StringComparison.OrdinalIgnoreCase))));
+    internal CatalogEntry? FindHost(string host) => Version == 0 ? null :
+        Entries.FirstOrDefault(e => VendorServices.Matches(e.Match, host)) ?? VendorServices.Find(host);
+
+    internal bool IsShared(string? domain)
+    {
+        if (Version == 0 || domain == null) return false;
+        string host = VendorServices.Host(domain);
+        return FindHost(host)
+            is { Tenancy: "multi_tenant" } entry && !VendorServices.Official(entry, host);
+    }
 
     // A cached IP→name mapping alone never establishes trust. Require the exact
     // process generation, an earlier successful query and this address in its answers.
     internal CatalogEntry? Match(SqliteConnection c,Signal s,int minutes)
     {
-        if(s.Port==null || s.Ip==null)return null;
+        if(Version==0 || s.Port==null || s.Ip==null)return null;
         var host=s.ObservedDomain?.TrimEnd('.').ToLowerInvariant();
-        foreach(var entry in Entries)
+        var entry = string.IsNullOrEmpty(host) ? null : FindHost(host);
+        if (entry == null)
         {
-            var m=entry.Match;
-            if(!m.Ports.Contains(s.Port.Value))continue;
-            if(m.Cidrs.Length>0 && IPAddress.TryParse(s.Ip,out var ip) && m.Cidrs.Any(n=>IPNetwork.TryParse(n,out var range)&&range.Contains(ip)))
-                return entry;
-            if(string.IsNullOrEmpty(host) || !(m.Domains.Contains(host) || m.Suffixes.Any(x=>host.EndsWith("."+x,StringComparison.Ordinal))))continue;
-            var p=s.Process;
-            if(p.Pid<=0 || p.CreatedMs<=0 || p.CreatedMs>s.TimeMs)return null;
-            return c.Number("""
-                SELECT EXISTS(SELECT 1 FROM process_instances p JOIN dns_events d ON d.process_instance_id=p.id
-                  JOIN json_each(d.answers) a WHERE p.pid=$p0 AND p.create_time_ms=$p1 AND p.image_path=$p2
-                  AND d.qname=$p3 COLLATE NOCASE AND d.ts_ms BETWEEN $p4 AND $p5
-                  AND coalesce(d.query_status,0)=0 AND coalesce(d.rcode,'') IN ('NOERROR','0','') AND a.value=$p6)
-                """,p.Pid,p.CreatedMs,p.Path,host,Math.Max(p.CreatedMs,s.TimeMs-minutes*60000L),s.TimeMs,s.Ip)>0?entry:null;
+            // An IP-only match may qualify a signed process under the original
+            // catalog policy. It never grants destination-wide trust.
+            if (!IPAddress.TryParse(s.Ip, out var ip)) return null;
+            return Entries.FirstOrDefault(e => e.Match.Ports.Contains(s.Port.Value) &&
+                e.Match.Cidrs.Any(n => IPNetwork.TryParse(n, out var range) && range.Contains(ip)));
         }
-        return null;
+        if (!entry.Match.Ports.Contains(s.Port.Value)) return null;
+        var p=s.Process;
+        if(p.Pid<=0 || p.CreatedMs<=0 || p.CreatedMs>s.TimeMs)return null;
+        return c.Number("""
+            SELECT EXISTS(SELECT 1 FROM process_instances p JOIN dns_events d ON d.process_instance_id=p.id
+              JOIN json_each(d.answers) a WHERE p.pid=$p0 AND p.create_time_ms=$p1 AND p.image_path=$p2
+              AND d.qname=$p3 COLLATE NOCASE AND d.ts_ms BETWEEN $p4 AND $p5
+              AND coalesce(d.query_status,0)=0 AND coalesce(d.rcode,'') IN ('NOERROR','0','') AND a.value=$p6)
+            """,p.Pid,p.CreatedMs,p.Path,host,Math.Max(p.CreatedMs,s.TimeMs-minutes*60000L),s.TimeMs,s.Ip)>0?entry:null;
     }
 }

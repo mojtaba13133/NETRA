@@ -12,7 +12,9 @@ English · [فارسی](README.fa.md) · [العربية](README.ar.md)
 
 Windows x64 · .NET 10 · GPL-3.0-only
 
-**[Download NETRA 2.1.2](https://github.com/mojtaba13133/NETRA/releases/tag/v2.1.2)** · [SHA-256](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/SHA256SUMS.txt) · [Changelog](CHANGELOG.md)
+**[Download NETRA 2.1.3](https://github.com/mojtaba13133/NETRA/releases/tag/v2.1.3)** · [SHA-256](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.3/SHA256SUMS.txt) · [Changelog](CHANGELOG.md)
+
+**Trust review → Vendor services** now has a switch for each official hostname. Turn off `api.github.com` to restore routine checks for every program. Files served by `raw.githubusercontent.com` are handled separately for each program. **Save services** applies changes immediately without closing the review. [How trust works](docs/phase-1b.md)
 
 [Get started](#get-started) · [Investigation](#investigate-a-connection) · [How detection works](docs/architecture.md) · [Build a release](docs/release.md)
 
@@ -52,15 +54,15 @@ For monitoring exclusions, choose a specific IP, range or domain. A domain exclu
 
 ## Get started
 
-> The NETRA 2.1.2 release uses a self-signed project certificate. Windows may show an unknown publisher warning. [Check the signature and package hashes](docs/release.md#verify-the-download) before running it.
+> The NETRA 2.1.3 release uses a self-signed project certificate. Windows may show an unknown publisher warning. [Check the signature and package hashes](docs/release.md#verify-the-download) before running it.
 
 Choose the installer for continuous recording or the portable ZIP for a session on a trusted PC. Both x64 packages include the .NET runtime.
 
 | Package | Best for | How to start |
 | --- | --- | --- |
-| [NETRA-2.1.2-Setup-x64.exe](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/NETRA-2.1.2-Setup-x64.exe) | Continuous monitoring | Run Setup and keep **Open NETRA** selected. Read the introduction, then review the collector, packet metadata, feeds and online lookups. |
-| [NETRA-2.1.2-Portable-x64.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/NETRA-2.1.2-Portable-x64.zip) | A session on a trusted PC | Extract the whole ZIP and run `NETRA.exe`. No desktop installer is required. The first-run defaults leave the service uninstalled. |
-| [NETRA-2.1.2-Source.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.2/NETRA-2.1.2-Source.zip) | Review and rebuild | Extract to a clean directory and follow the [build instructions](docs/release.md). |
+| [NETRA-2.1.3-Setup-x64.exe](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.3/NETRA-2.1.3-Setup-x64.exe) | Continuous monitoring | Run Setup and keep **Open NETRA** selected. Read the introduction, then review the collector, packet metadata, feeds and online lookups. |
+| [NETRA-2.1.3-Portable-x64.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.3/NETRA-2.1.3-Portable-x64.zip) | A session on a trusted PC | Extract the whole ZIP and run `NETRA.exe`. No desktop installer is required. The first-run defaults leave the service uninstalled. |
+| [NETRA-2.1.3-Source.zip](https://github.com/mojtaba13133/NETRA/releases/download/v2.1.3/NETRA-2.1.3-Source.zip) | Review and rebuild | Extract to a clean directory and follow the [build instructions](docs/release.md). |
 
 1. Compare the package's SHA-256 digest with `SHA256SUMS.txt` from a trusted release. Run only on a PC you are authorized to monitor. Live capture requires administrator rights.
 2. Setup and the first screen default to English. Choose Persian or Arabic in the menu above the introduction. Read the destination primer before choosing collection options. Reopen it any time with **F1**. Use **Simple mode** for a short explanation, or turn it off for scores, command lines and technical evidence.

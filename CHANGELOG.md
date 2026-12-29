@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.3 · Vendor services
+
+- Choose a single switch for each verified official hostname across all applications. Turn it off to restore normal checks, including on a new client.
+- Configure shared hosting separately for each app and host. Keep independent behaviour, process and confirmed threat signals.
+- Save directly in the review, or continue to choose an expiry. Retain existing alerts and avoid duplicating unchanged decisions.
+- Recheck DNS ownership when the first retained connection had no matching answer.
+
 ## 2.1.2 · Alert precision
 
 - Keep the first observation of a pending destination separate from its trust decision. Repeated visits no longer restart the novelty signal or add the same process factors to it.

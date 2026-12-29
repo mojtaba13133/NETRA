@@ -44,6 +44,32 @@ internal static class LocalReview
         });
         Test("graph",()=>db.Connections(f,false,false,0).Count.ToString());
         Test("tree",()=>db.Tree(f).Count.ToString());
+        Test("vendor controls", () =>
+        {
+            var options = new NetWatch.Detect.DetectorSettings();
+            var engine = new NetWatch.Alerts.AlertEngine(db, () => options);
+            var review = engine.Review(end);
+            var official = review.Vendors.Where(v => v.AllPrograms).ToArray();
+            if (official.GroupBy(v => v.Host).Any(g => g.Count() != 1))
+                throw new InvalidOperationException("Duplicate site control");
+            int verified = 0;
+            using var tx = c.BeginTransaction();
+            foreach (var item in official)
+            {
+                var flow = item.Pairs[0].VerifiedFlow!;
+                var signal = NetWatch.Detect.Signal.From(flow, "first_seen", 20, "Test", new());
+                var before = engine.Trust.Evaluate(c,signal);
+                if (before.Action != "Skip" || !item.Enabled) continue;
+                item.Enabled = false;
+                NetWatch.Alerts.TrustService.Save(c,item.Change(null)!,flow.TimeMs,"test");
+                if (engine.Trust.Evaluate(c,signal).Action != "None")
+                    throw new InvalidOperationException("Off failed to restore normal checks");
+                verified++;
+            }
+            tx.Rollback();
+            return $"{official.Length} official hosts, {official.Sum(v=>v.Pairs.Length)} program pairs, " +
+                $"{review.Vendors.Length-official.Length} hosted pairs, {verified} off checks rolled back";
+        });
         Test("alert export",()=>{
             var alerts=new NetWatch.Alerts.AlertEngine(db,()=>new()).List(100000);
             foreach(var item in alerts)

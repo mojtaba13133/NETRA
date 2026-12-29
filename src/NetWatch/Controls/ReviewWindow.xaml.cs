@@ -18,7 +18,9 @@ public partial class ReviewWindow : Window
     readonly AlertEngine engine;
     readonly SettingsStore store;
     readonly Action<FlowEvent>? block;
-    readonly string[] labels=["Summary","Vendor services","Periodic activity","Needs review","What if","Finish"];
+    readonly string[] labels=[Loc.Pick("Summary","خلاصه","الملخص"), Loc.Pick("Vendor services","سرویس‌های شرکت‌ها","خدمات الشركات"),
+        Loc.Pick("Periodic activity","ارتباط‌های دوره‌ای","النشاط الدوري"), Loc.Pick("Needs review","نیاز به بررسی","بحاجة إلى مراجعة"),
+        Loc.Pick("What if","پیش‌نمایش","معاينة"), Loc.Pick("Finish","پایان","إنهاء")];
     ReviewSession session=null!;
     int step,expiry,sensitivity,revision;
     internal bool Ready=>session!=null && ContinueButton.IsEnabled;
@@ -85,11 +87,14 @@ public partial class ReviewWindow : Window
         Back.IsEnabled=index>0;
         ContinueButton.IsEnabled=true;ContinueButton.Content=index==5?"Save decisions":"Continue  →";
         SkipButton.Content=session.Window.Pending?"Skip review":"Close";
+        SaveServices.Visibility=index==1?Visibility.Visible:Visibility.Collapsed;
         var pairs=session.Pairs;
         switch(index)
         {
             case 0:
-                Note("Review the programs and destinations seen during learning. Only matching signed programs qualify for automatic vendor trust.");
+                Note(Loc.Pick("Review connections seen during learning. Official sites have one switch per hostname. Shared hosting has a separate switch for each application.",
+                    "ارتباط‌های دورهٔ یادگیری را مرور کنید. برای هر نشانی رسمی یک کلید دارید. در میزبانی اشتراکی هر برنامه را جداگانه تنظیم کنید.",
+                    "راجع اتصالات فترة التعلم. لكل موقع رسمي مفتاح واحد، وفي الاستضافة المشتركة مفتاح لكل تطبيق."));
                 var grid=new System.Windows.Controls.Primitives.UniformGrid{Columns=3,Margin=new Thickness(0,12,0,10)};
                 foreach(var (label,value) in new (string,long)[]{("Programs",pairs.Select(p=>p.Flow.Process.ImageKey).Distinct().Count()),
                     ("Destinations",pairs.Select(p=>p.Host).Distinct().Count()),("Connections",session.Flows),
@@ -109,10 +114,7 @@ public partial class ReviewWindow : Window
                 if(session.Flows==0)Note("No retained external flows in this window. Check storage and retention settings.");
                 break;
             case 1:
-                Note("Checked services reduce first-seen and low-confidence reputation noise for verified programs. System-trusted behaviour still counts at reduced weight. Shared services retain full behaviour weight.");
-                var groups=pairs.Where(x=>x.Entry!=null).GroupBy(x=>x.Entry!.Category).ToArray();
-                if(groups.Length==0)Note("No catalog services with verified DNS ownership in this window.");
-                foreach(var group in groups)Vendor(group.Key,group.ToArray());
+                ShowVendorServices();
                 break;
             case 2:
                 Note("Regular timing can be expected for scheduled updates. Pairs excluded from the baseline require investigation.");
@@ -139,8 +141,8 @@ public partial class ReviewWindow : Window
                 Calculate(result,revision);
                 break;
             case 5:
-                int selected=pairs.Count(p=>p.Choice=="trusted");
-                Body.Children.Add(Text($"{selected} trusted   ·   {pairs.Count(p=>p.Choice=="investigate")} to investigate","Sky",18));
+                int selected=session.Changes(null).Count(p=>p.Decision=="trusted");
+                Body.Children.Add(Text($"{selected} trusted   ·   {session.Changes(null).Count(p=>p.Decision=="investigate")} to investigate","Sky",18));
                 Note("Choose an expiry for these decisions. You can revoke individual entries at any time. Changes to program identity or an unmatched DNS answer can cause a service to be re-evaluated.");
                 var until=new ComboBox{Height=36,Padding=new Thickness(8,5,8,5),ItemsSource=new[]{"30 days","7 days","90 days","No expiry"},SelectedIndex=expiry};
                 until.SelectionChanged+=(_,_)=>expiry=until.SelectedIndex;
@@ -151,28 +153,6 @@ public partial class ReviewWindow : Window
         }
     }
 
-    void Vendor(string label,ReviewPair[] items)
-    {
-        var panel=Card();
-        var allowed=items.Where(p=>!p.NeedsReview && (p.Matched || p.Entry?.Tenancy=="dual_use")).ToArray();
-        var check=new CheckBox{Content=label,IsChecked=allowed.Length>0 && allowed.All(p=>p.Choice=="trusted"),
-            IsEnabled=allowed.Length>0,Style=(Style)FindResource("Toggle")};
-        panel.Children.Add(check);
-        panel.Children.Add(Text($"{items.Select(p=>p.Host).Distinct().Count()} domains   ·   {items.Select(p=>p.Flow.Process.Name).Distinct().Count()} programs   ·   {items.Sum(p=>p.Bytes)/1024d:N1} KiB"));
-        if(items.Any(p=>p.Entry?.Tenancy!="single_vendor"))panel.Children.Add(Text("Can be abused   ·   dual-use exceptions apply only to the selected pair.","Amber"));
-        var details=new StackPanel();
-        var children=new List<CheckBox>();
-        foreach(var p in items)
-        {
-            var b=new CheckBox{Content=p.Label,IsChecked=p.Choice=="trusted",IsEnabled=allowed.Contains(p),Style=(Style)FindResource("Toggle"),
-                ToolTip=p.Flow.Process.Path+"\n"+p.Entry!.Source,Margin=new Thickness(5,6,0,6)};
-            b.Click+=(_,_)=>{p.Choice=b.IsChecked==true?"trusted":"investigate";check.IsChecked=children.Where(c=>c.IsEnabled).All(c=>c.IsChecked==true);};
-            children.Add(b);details.Children.Add(b);
-        }
-        check.Click+=(_,_)=>{foreach(var (p,b) in items.Zip(children))if(b.IsEnabled){b.IsChecked=check.IsChecked;p.Choice=check.IsChecked==true?"trusted":"investigate";}};
-        var expand=new Expander{Header="Programs and domains",Content=details};expand.SetResourceReference(ForegroundProperty,"Ink");
-        panel.Children.Add(expand);
-    }
     void Pair(ReviewPair p,bool periodic)
     {
         var panel=Card();
@@ -219,7 +199,7 @@ public partial class ReviewWindow : Window
         try
         {
             var expiryTime=Expiry();
-            engine.Finish(Database.Now,session.Pairs.Select(p=>p.Decision(expiryTime)).OfType<TrustDecision>());
+            engine.Finish(Database.Now,session.Changes(expiryTime));
             if(store.Current.Detectors.Sensitivity!=sensitivity)
             {
                 store.Current.Detectors.Sensitivity=sensitivity;

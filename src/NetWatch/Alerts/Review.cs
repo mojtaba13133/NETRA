@@ -10,8 +10,13 @@ internal sealed class ReviewPair(FlowEvent flow)
 {
     internal FlowEvent Flow=>flow;
     internal CatalogEntry? Entry;
+    internal bool RetryProof;
+    internal long NextProof;
+    internal FlowEvent? VerifiedFlow;
     internal bool Matched,NeedsReview,RequireHash;
     internal string? Choice;
+    internal string? InitialChoice;
+    internal bool InitialHash;
     internal long Bytes,Count;
     internal int PeriodScore;
     internal double Interval;
@@ -31,9 +36,15 @@ internal sealed class ReviewPair(FlowEvent flow)
 }
 internal record ReviewSession(LearningState Window,ReviewPair[] Pairs,long Through)
 {
+    internal VendorPreference[] Vendors { get; init; } = [];
+    internal IEnumerable<TrustDecision> VendorChanges(long? expiry) =>
+        Vendors.Select(v => v.Change(expiry)).OfType<TrustDecision>();
+    internal IEnumerable<TrustDecision> Changes(long? expiry) =>
+        VendorChanges(expiry).Concat(Pairs.Where(p => p.InitialChoice != p.Choice || p.InitialHash != p.RequireHash)
+            .Select(p => p.Decision(expiry)).OfType<TrustDecision>());
     public int Days=>Math.Max(1,(int)Math.Ceiling((Through-Window.Start)/86400000d));
     public int Risks=>Pairs.Count(x=>x.NeedsReview);
-    public int Automatic=>Pairs.Count(x=>x.Matched && !x.NeedsReview);
+    public int Automatic=>Vendors.Count(v=>v.Enabled);
     public long Flows=>Pairs.Sum(x=>x.Count);
 }
 internal record Projection(int[] Tiers,int Notifications,Dictionary<string,int> ByDetector)
@@ -108,13 +119,26 @@ internal sealed partial class AlertEngine
             if(!pairs.TryGetValue(key,out var p))
             {
                 p=pairs[key]=new(f);
-                var s=Signal.From(f,"first_seen",0,"",new());
-                if(o.TrustCatalog)p.Entry=Trust.Active.Match(c,s,o.DnsProofMinutes);
-                p.Matched=p.Entry is { Tenancy:not "dual_use" } && p.Entry.Accepts(f.Process);
+                p.RetryProof = o.TrustCatalog && f.Domain != null &&
+                    Trust.Active.FindHost(VendorServices.Host(f.Domain)) != null;
                 p.NeedsReview=rejected.Contains(p.Key);
                 if(f.Process.Signature is "Invalid" or "Unsigned" or "Revoked")p.Reasons.Add("Signature · "+f.Process.Signature);
                 if(ProcessRules.Writable(f.Process.Path))p.Reasons.Add("User-writable path");
-                if(p.Entry!=null && !p.Matched)p.Reasons.Add(p.Entry.Tenancy=="dual_use"?"Dual-use service":"Unmatched program on a shared or vendor service");
+            }
+            // The first retained flow may predate the first retained DNS answer.
+            // Limit retries for a busy destination with no provable ownership.
+            if (p.RetryProof && f.TimeMs >= p.NextProof)
+            {
+                p.NextProof = f.TimeMs + 60000;
+                p.Entry = Trust.Active.Match(c,Signal.From(f,"first_seen",0,"",new()),o.DnsProofMinutes);
+                if (p.Entry != null)
+                {
+                    p.RetryProof = false;
+                    p.VerifiedFlow = f;
+                    p.Matched = p.Entry.Tenancy != "dual_use" && p.Entry.Accepts(f.Process);
+                    if (!p.Matched && !VendorServices.Official(p.Entry,VendorServices.Host(p.Host)))
+                        p.Reasons.Add(p.Entry.Tenancy=="dual_use" ? "Dual-use service" : "Shared service used by another application");
+                }
             }
             p.Count++;
             p.Bytes+=f.Sent+f.Received;
@@ -136,15 +160,18 @@ internal sealed partial class AlertEngine
                 if(r.GetString(3)=="needs_review")p.NeedsReview=true;
             }
         }
-        var saved=Trust.Profile(now).GroupBy(d=>d.Scope).ToDictionary(g=>g.Key,g=>g.Last());
+        var saved=Trust.Profile(now).Where(d => d.Detector == null).GroupBy(d=>d.Scope).ToDictionary(g=>g.Key,g=>g.Last());
         foreach(var p in pairs.Values)
         {
             if(p.Matched && !p.NeedsReview)p.Choice="trusted";
             if(saved.TryGetValue(p.Flow.Process.ImageKey+"|"+p.Host,out var choice) ||
                 saved.TryGetValue("sha256:"+p.Flow.Process.Sha256?.ToUpperInvariant()+"|"+p.Host,out choice))
                 {p.Choice=choice.Decision;p.RequireHash=choice.Hash!=null;}
+            p.InitialChoice = p.Choice;
+            p.InitialHash = p.RequireHash;
         }
-        return new(state,pairs.Values.OrderByDescending(x=>x.NeedsReview).ThenBy(x=>x.Host).ToArray(),end);
+        var rows = pairs.Values.OrderByDescending(x=>x.NeedsReview).ThenBy(x=>x.Host).ToArray();
+        return new(state,rows,end) { Vendors = VendorPreference.Create(rows, saved) };
     }
 
     // Replay into a separate SQLite store. No ETW, outbound lookups, firewall,
@@ -170,7 +197,7 @@ internal sealed partial class AlertEngine
             engine.Changed+=(_,n)=>{if(n)notifications++;};
             var start=review.Window.Start;
             var end=review.Through;
-            engine.Trust.SaveAll(Trust.Profile(Database.Now).Concat(review.Pairs.Select(p=>p.Decision(expiry)).OfType<TrustDecision>()),"wizard",start);
+            engine.Trust.SaveAll(Trust.Profile(Database.Now).Concat(review.Changes(expiry)),"wizard",start);
             foreach(var batch in db.Dns(start,end,true).Chunk(500))tmp.StoreEvents([],batch);
             // Use the original minute deltas for retained data. Assigning all
             // bytes to the first minute would move long uploads into the past.

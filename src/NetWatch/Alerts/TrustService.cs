@@ -9,12 +9,17 @@ namespace NetWatch.Alerts;
 internal record TrustDecision(string Image,string Destination,string Decision,string? Entry=null,
     string? Hash=null,long? Expires=null,string Note="",long Id=0,string? Detector=null)
 {
-    public string Scope=>(Hash!=null?"sha256:"+Hash.ToUpperInvariant():Image)+"|"+Destination;
+    internal static string VendorScope(string image,string host) => "vendor|" + image + "|" + host;
+    public string Scope=>Entry == VendorServices.Switch ? VendorScope(Image,Destination) : (Hash!=null?"sha256:"+Hash.ToUpperInvariant():Image)+"|"+Destination;
     public string Summary=>$"{Decision}  ·  {Destination}  ·  {Hash??Image}  ·  "+
         (Expires.HasValue?DateTimeOffset.FromUnixTimeMilliseconds(Expires.Value).LocalDateTime.ToShortDateString():"No expiry");
     internal void Validate()
     {
-        if(string.IsNullOrWhiteSpace(Image) || !Image.Contains('#') || string.IsNullOrWhiteSpace(Destination) ||
+        bool vendor = Entry == VendorServices.Switch;
+        if(string.IsNullOrWhiteSpace(Image) || !(Image.Contains('#') || vendor && Image == VendorServices.AllApps) ||
+           string.IsNullOrWhiteSpace(Destination) ||
+           vendor && (Hash != null || Detector != null || Decision == "blocked" ||
+               Uri.CheckHostName(Destination) != UriHostNameType.Dns || VendorServices.Host(Destination) != Destination) ||
            Decision is not ("trusted" or "investigate" or "blocked") ||
            Hash!=null && (Hash.Length!=64 || !Hash.All(Uri.IsHexDigit)) || Expires is <0 or >253402300799999)
             throw new InvalidDataException("Invalid trust decision. A specific image and destination are required.");
@@ -32,6 +37,8 @@ internal sealed class TrustService(Database db,Func<DetectorSettings> settings)
     internal static void Save(SqliteConnection c,TrustDecision d,long now,string source)
     {
         d.Validate();
+        if (d.Entry == VendorServices.Switch)
+            c.Exec("UPDATE trust_decisions SET revoked_ms=$p0 WHERE scope=$p1 AND revoked_ms IS NULL",now,d.Scope);
         c.Exec("""
             INSERT INTO trust_decisions(ts_ms,source,catalog_entry_id,process_constraint_json,dest_match_json,decision,expires_ms,note,scope)
             VALUES($p0,$p1,$p2,$p3,$p4,$p5,$p6,$p7,$p8)
@@ -76,7 +83,9 @@ internal sealed class TrustService(Database db,Func<DetectorSettings> settings)
         var observation=s.Evidence["observation_ms"]?.GetValue<long>()??s.TimeMs;
         var e=o.TrustCatalog?Active.Match(c,s with{TimeMs=observation},o.DnsProofMinutes):null;
         bool valid=e is {Tenancy:not "dual_use"} && e.Accepts(s.Process);
-        bool abused=e?.Tenancy=="multi_tenant" && !valid;
+        string host = VendorServices.Host(s.ObservedDomain ?? "");
+        bool official = e != null && VendorServices.Official(e, host);
+        bool abused=e?.Tenancy=="multi_tenant" && !valid && !official;
         var none=new TrustResult(Entry:e,Abused:abused);
         if(s.Ioc || s.Detector is "R-MASQ" or "DROP" || EvidencePolicy.External(s,o))return none;
         string? selected=preview?.Decision,entry=preview?.Entry;
@@ -94,13 +103,36 @@ internal sealed class TrustService(Database db,Func<DetectorSettings> settings)
             if(r.Read()){id=r.GetInt64(0).ToString();selected=r.GetString(1);entry=r[2] as string;}
         }
         if(selected is "investigate" or "blocked")return none;
+        if (e != null && VendorServices.Matches(e.Match, host))
+        {
+            string image = official ? VendorServices.AllApps : s.Process.ImageKey;
+            string scope = TrustDecision.VendorScope(image,host);
+            bool quiet = official;
+            string preference = "host:" + host;
+            if (o.ApplyDecisions)
+            {
+                using var query = c.Query("""
+                    SELECT id,decision FROM trust_decisions WHERE scope=$p0 AND ts_ms<=$p1
+                      AND revoked_ms IS NULL AND (expires_ms IS NULL OR expires_ms>$p1)
+                    ORDER BY ts_ms DESC,id DESC LIMIT 1
+                    """,scope,s.TimeMs);
+                using var reader = query.ExecuteReader();
+                if (reader.Read())
+                {
+                    if (reader.GetString(1) != "trusted") return none;
+                    quiet = true;
+                    preference = reader.GetInt64(0).ToString();
+                }
+            }
+            if (quiet && (VendorServices.Weak(s) || s.Detector == "abused_service"))
+                return new("Skip",preference,0,e,abused);
+        }
         if(selected=="trusted" && entry==null)return new("Skip",id,0,e);
         if(!valid || entry!=null && e!.Id!=entry)return none;
         if(c.Number("SELECT needs_review FROM seen_pairs WHERE image_key=$p0 AND dest_key=$p1",s.Process.ImageKey,s.Destination)>0)
             return none;
         if(selected==null)id="catalog:"+e!.Id;
-        if(s.Detector is "first_seen" or "rare" or "domain_age" or "vt_unknown" ||
-            s.Detector.StartsWith("vt_") && (s.Evidence["malicious"]?.GetValue<int>()??0)==0)
+        if(VendorServices.Weak(s))
             return new("Skip",id,0,e);
         return e!.Tenancy=="single_vendor" && s.Family=="behaviour"
             ? new("Scale",id,Math.Clamp(o.TrustBehaviourPercent,1,100)/100d,e):none;

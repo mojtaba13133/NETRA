@@ -451,6 +451,11 @@ internal static class Program
         paneRefresh.GetAwaiter().GetResult();
         Check(((DataGrid)alerts.FindName("Rows")).Items.Count==0 && ((Button)alerts.FindName("Preliminary")).IsVisible,"Learning hides alerts and shows quiet preliminary indicator");
         Save("learning");
+        var vendorFlows = new[] { "github.com", "api.github.com", "raw.githubusercontent.com" }
+            .SelectMany(host => new[] { sample, sample with {Path=@"C:\Program Files\Example\Browser.exe",Pid=150} }
+                .Select(p => new NetWatch.Detect.FlowEvent(ts-1000,p,"192.0.2.121",443,Domain:host))).ToArray();
+        db.StoreEvents(vendorFlows,vendorFlows.Select(f =>
+            new NetWatch.Detect.DnsEvent(ts-2000,f.Process,f.Domain!,1,"NOERROR",[f.RemoteIp])).ToArray());
         engine.ChangeLearning(Database.Now,0);
         var review=new NetWatch.Controls.ReviewWindow(win,engine,store,null){ShowInTaskbar=false,ShowActivated=false,
             WindowStartupLocation=WindowStartupLocation.Manual,Left=-5000,Top=-3000};
@@ -461,6 +466,32 @@ internal static class Program
         {
             review.Step(i);
             Wait(()=>review.Ready);
+            if (i==1)
+            {
+                var body=(StackPanel)review.FindName("Body");
+                var switches=body.Children.OfType<Border>().Select(b => (StackPanel)b.Child)
+                    .SelectMany(c => c.Children.OfType<CheckBox>())
+                    .Where(b => b.Tag is NetWatch.Alerts.VendorPreference).ToArray();
+                var site=switches.Single(b => b.Tag is NetWatch.Alerts.VendorPreference {Host:"github.com"});
+                var shared=switches.Where(b => b.Tag is NetWatch.Alerts.VendorPreference {Host:"raw.githubusercontent.com"}).ToArray();
+                Check(site.IsEnabled && site.IsChecked==true && shared.Length==2 &&
+                    shared.All(b=>b.IsEnabled && b.IsChecked==false),"Official and hosted names have usable switches");
+                Save("vendor-services",review);
+                var save=(Button)review.FindName("SaveServices");
+                site.IsChecked=false;
+                shared[0].IsChecked=true;
+                Check(save.IsEnabled && shared[1].IsChecked==false,"Switching one shared client does not affect the other");
+                save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                var saved=engine.Review(Database.Now).Vendors;
+                Check(!save.IsEnabled && saved.Any(v=>v.Host=="github.com" && !v.Enabled)
+                    && saved.Count(v=>v.Host=="raw.githubusercontent.com" && v.Enabled)==1,
+                    "Save vendor preferences directly without finishing the review");
+                site.IsChecked=true;
+                shared[0].IsChecked=false;
+                save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Check(engine.Review(Database.Now).Vendors.Any(v=>v.Host=="github.com" && v.Enabled),
+                    "Restore the normal vendor default");
+            }
             if(i==3)Save("needs-review",review);
             if(i==4)Save("preview",review);
         }
